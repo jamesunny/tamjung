@@ -867,11 +867,20 @@ export function sealMark(size = 34) {
 }
 
 export function envelopeSvg(opened = false, num = 1) {
-  return `<svg viewBox="0 0 56 40" class="env-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="8" width="52" height="30" rx="2" fill="${opened ? PAL.paper : PAL.cream}" stroke="${PAL.ink}" stroke-width="2.4"/>
-    ${opened
-      ? `<path d="M2 12 L28 -8 L54 12" fill="none" stroke="${PAL.ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 8 L2 38 M28 8 L54 38" fill="none" stroke="${PAL.ink}" stroke-width="1.6" opacity="0.5"/><circle cx="28" cy="24" r="9" fill="${PAL.crimson}"/><text x="28" y="28" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="700" fill="${PAL.cream}">${num}</text>`
-      : `<path d="M2 10 L28 26 L54 10" fill="none" stroke="${PAL.ink}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="28" cy="20" r="9" fill="${PAL.crimson}"/><text x="28" y="24" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="700" fill="${PAL.cream}">${num}</text>`}
+  if (opened) {
+    return `<svg viewBox="0 0 56 48" class="env-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M2 20 L28 4 L54 20" fill="${PAL.paper}" stroke="${PAL.ink}" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="2" y="18" width="52" height="28" rx="2" fill="${PAL.paper}" stroke="${PAL.ink}" stroke-width="2.4"/>
+      <path d="M28 20 L2 44 M28 20 L54 44" fill="none" stroke="${PAL.ink}" stroke-width="1.6" opacity="0.45"/>
+      <circle cx="28" cy="31" r="9" fill="${PAL.crimson}"/>
+      <text x="28" y="35" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="700" fill="${PAL.cream}">${num}</text>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 56 48" class="env-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2" y="12" width="52" height="28" rx="2" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="2.4"/>
+    <path d="M2 14 L28 30 L54 14" fill="none" stroke="${PAL.ink}" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="28" cy="26" r="9" fill="${PAL.crimson}"/>
+    <text x="28" y="30" text-anchor="middle" font-family="Courier New, monospace" font-size="10" font-weight="700" fill="${PAL.cream}">${num}</text>
   </svg>`;
 }
 
@@ -886,7 +895,6 @@ export function scribeSvg() {
     <path d="M14 68 q22 -18 44 0 Z" fill="${PAL.crimson}"/>
     <path d="M50 22 q10 -14 18 -18 q-2 12 -8 16 q-4 3 -10 2 Z" fill="${PAL.brassL}" stroke="${PAL.ink}" stroke-width="1.6"/>
   </svg>`;
-}
 
 export function stampBadge(text, sub = '', cls = '') {
   return `<span class="stamp ${cls}"><span class="stamp-main">${text}</span>${sub ? `<span class="stamp-sub">${sub}</span>` : ''}</span>`;

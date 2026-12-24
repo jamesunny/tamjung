@@ -508,7 +508,7 @@ function refreshArchive() {
       <h2>${esc(L(sel.title))}</h2>
       <p class="preview-summary">${esc(L(sel.summary))}</p>
       <div class="meta-grid">
-        <div><span>${esc(t('game.keywords', ''))}</span><b>${esc(t('archive.keywords', sel.keywords.length))}</b></div>
+        <div><span>${state.lang === 'ko' ? '핵심 키워드' : 'KEY KEYWORDS'}</span><b>${sel.keywords.length}${state.lang === 'ko' ? '개' : ''}</b></div>
         <div><span>${esc(t('archive.difficulty'))}</span><b>${diffDots(sel.difficulty)} ${esc(diffLabel(sel.difficulty))}</b></div>
         <div><span>PAR</span><b>${esc(t('archive.par', sel.par))}</b></div>
         <div><span>${esc(t('archive.bestRecord'))}</span><b>${esc(record)}</b></div>

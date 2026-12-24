@@ -437,7 +437,7 @@ img, svg { max-width: 100%; }
 .meter-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--crimson), var(--brass)); transition: width 0.35s ease; }
 .env-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
 .env { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.env svg { width: 38px; height: auto; display: block; }
+.env svg { width: 36px; height: 31px; display: block; }
 .env span { font-size: 9.5px; letter-spacing: 0.03em; color: var(--ink-2); }
 .env.sealed { opacity: 0.45; }
 .env.opened span { color: var(--crimson); font-weight: 700; }
@@ -450,7 +450,7 @@ img, svg { max-width: 100%; }
 
 .log {
   border: 1.5px solid var(--ink); border-top: none; background: var(--sheet-2);
-  height: 320px; overflow-y: auto; padding: 12px 12px 4px;
+  height: 296px; overflow-y: auto; padding: 12px 12px 4px;
   scroll-behavior: smooth; overscroll-behavior: contain;
 }
 .log-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 42px 16px; color: var(--ink-2); text-align: center; }

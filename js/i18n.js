@@ -116,7 +116,7 @@ export const STR = {
       shortNotice: '질문이 너무 짧습니다. 조금 더 구체적으로 물어보세요.',
       emptyNotice: '질문을 입력해 주세요.',
       theoryShortNotice: '전말을 조금 더 자세히 서술해 주세요. (키워드와 인과관계가 드러나게)',
-      clueUnlocked: (i) => `단서 봉투 ${i}이 도착했습니다.`,
+      clueUnlocked: (i) => `단서 봉투 ${i}가 도착했습니다.`,
       clueOpenedToast: (i) => `긴급 단서 봉투 ${i}을 개봉했습니다. (질문 +10)`,
       wrongToast: '아직 전말이 완성되지 않았습니다. (질문 +5)',
       notesClue: (i) => `단서 봉투 ${i} 개봉`,
