@@ -29,8 +29,10 @@ export default {
       label: { ko: '손님 등 뒤 벽에 걸린 시계', en: 'the clock on the wall behind the customer' },
       accept: [
         '등 뒤', '뒤에 걸', '벽에 걸', '벽시계', '뒤쪽 벽', '뒤 벽', '손님 뒤', '뒤에 있',
-        'behind the customer', 'behind him', 'behind her', 'behind the chair', 'on the wall behind',
-        'wall behind', 'hangs behind', 'hung behind', 'behind the seat',
+        '거울로 시계', '거울로 보', '거울로 봐', '거울 속 시계', '거울에 비친 시계', '거울에 비치는 시계',
+        '거울에 비친 걸', '거울에 비친 것을', 'behind the customer', 'behind him', 'behind her', 'behind the chair', 'on the wall behind',
+        'wall behind', 'hangs behind', 'hung behind', 'behind the seat', 'in the mirror', 'in a mirror',
+        'reflected in the mirror', 'seen in the mirror', 'seen in a mirror', 'reflection of the clock',
       ],
     },
   ],

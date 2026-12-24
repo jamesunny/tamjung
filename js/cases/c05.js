@@ -15,9 +15,12 @@ export default {
       label: { ko: '맞불(계획된 소각)', en: 'a controlled burn' },
       accept: [
         '맞불', '계획된 불', '계획 소각', '의도적', '일부러 지른', '미리 태', '미리 불', '사전 소각',
-        '소각', '통제', '역화', 'prescribed', 'controlled burn', 'controlled fire', 'burn off',
+        '소각', '통제', '역화', '일부러', '의도적으로', '계획적으로', '미리 태우', '미리 불태',
+        '사전에 태', '일부러 태', '통제된', '관리된', '계획된 소각', '미리 없앤', '역불',
+        'prescribed', 'controlled burn', 'controlled fire', 'burn off',
         'burned in advance', 'burning in advance', 'set intentionally', 'deliberate', 'backburn',
-        'backfire',
+        'backfire', 'on purpose', 'deliberately', 'intentionally', 'intentional', 'prescribed burn',
+        'planned burn', 'burned it on purpose', 'set on purpose',
       ],
     },
     {
@@ -25,8 +28,10 @@ export default {
       label: { ko: '연료가 될 마른 풀·잡목 제거', en: 'removing fuel — dry grass and brush' },
       accept: [
         '연료', '마른 풀', '마른풀', '관목', '낙엽', '풀을 태', '덤불', '잡목', '가연물',
+        '마른 나무', '마른 가지', '풀과 잡목', '불에 탈 연료', '탈 연료', '불쏘시개', '먹이',
+        '연료가 될', '무성한 풀', '마른 잡초', '풀을 미리', '잡초',
         'fuel', 'dry grass', 'brush', 'undergrowth', 'tinder', 'kindling', 'deadwood', 'leaves',
-        'dry plants', 'dry vegetation',
+        'dry plants', 'dry vegetation', 'dry bushes', 'dry trees', 'bushes', 'with nothing to burn',
       ],
     },
     {
@@ -35,6 +40,7 @@ export default {
       accept: [
         '산불', '화재를 막', '불을 막', '번지지', '번지는 걸', '막기 위해', '예방', '대형 화',
         'wildfire', 'prevent', 'stop the fire', 'spread', 'contain', 'forest fire',
+        'burn down', 'reach the village', 'protect the village', 'protect', 'big fire',
       ],
     },
   ],

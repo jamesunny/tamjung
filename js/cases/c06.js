@@ -14,8 +14,10 @@ export default {
       id: 'k1',
       label: { ko: '서로 무사한지 알리는 안부 신호', en: 'a safety-check signal' },
       accept: [
-        '안부', '무사', '살아 있', '생존', '신호', '확인', '노크', 'safety check', 'check in',
-        'check', 'signal', 'alive', 'okay', 'wellbeing', 'well being', 'all right',
+        '안부', '무사', '살아 있', '생존', '신호', '확인', '노크', '무사 확인', '무사한지', '안전 확인',
+        'safety check', 'check in',
+        'check', 'signal', 'alive', 'okay', 'wellbeing', 'well being', 'all right', 'safe', 'still alive',
+        'are you okay', 'wellness check',
       ],
     },
     {
@@ -23,8 +25,10 @@ export default {
       label: { ko: '그날의 응답 없음', en: 'no answer that night' },
       accept: [
         '답이 없', '응답이 없', '대답이 없', '답 없', '노크가 없', '소리가 없', '반응이 없',
+        '답이 오지 않', '노크가 오지 않', '연락이 없', '응답이 없자', '답이 없자', '소식이 없',
         'no answer', 'no response', 'no knock', 'no sound', 'did not answer', 'did not knock',
-        'silence', 'silent', 'quiet',
+        'silence', 'silent', 'quiet', 'knocks never came', 'never came', 'gave no answer', 'no reply',
+        'did not come', 'didn t answer',
       ],
     },
     {

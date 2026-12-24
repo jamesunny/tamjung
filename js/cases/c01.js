@@ -16,9 +16,12 @@ export default {
       accept: [
         '가난', '생활고', '형편', '빚', '생계', '굶', '끼니를 거르', '끼니를 못', '밥을 못',
         '식사를 못', '식사를 거르', '영양', '결식', '기초생활', '수급자', '빈곤', '돈이 없',
-        '여유가 없', '약값이 없', '어렵게 살', 'poor', 'poverty', 'broke', 'cannot afford',
+        '여유가 없', '약값이 없', '어렵게 살', '먹을 게 없', '먹을 것이 없', '제대로 먹지 못',
+        '밥을 굶', '끼니를 굶', '생활이 어렵', '형편이 어렵', '돈이 하나도 없', '돈이 별로 없',
+        '돈이 거의 없', '돈 한 푼 없', '가난하', '형편이 빠듯', '생활이 빠듯', 'poor', 'poverty', 'broke', 'cannot afford',
         'can not afford', 'afford', 'no money', 'hungry', 'hunger', 'starving', 'malnutrition',
-        'skip* meal', 'no food', 'low income', 'welfare', 'needy',
+        'skip* meal', 'no food', 'low income', 'welfare', 'needy', 'could not afford', 'couldn t afford',
+        'had no money', 'without money', 'no food to eat', 'nothing to eat', 'poor old man',
       ],
     },
     {
@@ -26,10 +29,15 @@ export default {
       label: { ko: '처방전 대신 건넨 현금(만 원)', en: 'cash instead of a prescription' },
       accept: [
         '만 원', '만원', '현금', '지폐', '돈을 주', '돈을 건', '돈을 줬', '돈으로', '약 대신',
-        '처방전 대신', '한 장', '돈 한 장', '약값 대신', 'gave money', 'gave him money',
-        'handed him money', 'handed money', 'gave cash', 'cash', 'ten thousand', '10000',
+        '처방전 대신', '한 장', '돈 한 장', '약값 대신', '돈을 줘', '돈을 주었', '돈을 준',
+        '돈을 건네', '돈을 건냈', '만 원을 주', '만원을 주', '현금을 주', '현금을 건', '지폐를 주',
+        '지폐를 건', '약 대신 돈', '처방 대신', '처방전을 쓰지 않', '만 원짜리', '만원짜리',
+        'gave money', 'gave him money', 'handed him money', 'handed money', 'gave cash', 'cash', 'ten thousand', '10000',
         '10 000', 'banknote', 'bill instead', 'money instead', 'instead of a prescription',
         'instead of medicine', 'instead of pills', 'instead of drugs', 'gave the money',
+        'gave him the money', 'gave him cash', 'handed him cash', 'handed him a', 'handed over cash',
+        'gave him a ten', 'ten thousand won', '10 thousand', '10000 won', 'money instead of',
+        'cash instead', 'bill', '10 000 won',
       ],
     },
     {
@@ -37,9 +45,14 @@ export default {
       label: { ko: '그 돈으로 산 따뜻한 한 끼', en: 'a warm meal bought with the money' },
       accept: [
         '한 끼', '한끼', '밥을 사', '국밥', '식사를 사', '따뜻한 밥', '따뜻한 식사', '따뜻한 국',
-        '밥을 먹', '끼니를 챙', '저녁을 사', '점심을 사', '국물', '사 먹', '사먹', '음식', '밥',
+        '밥을 먹', '끼니를 챙', '저녁을 사', '점심을 사', '국물', '음식', '밥',
+        '따뜻한 것을 사', '따뜻한 걸 사', '뭐라도 사', '뭘 사',
+        '밥을 사먹', '밥 사먹', '배를 채', '한 그릇', '든든하게 먹', '끼니를 해결', '식사를 해결',
+        '따뜻한 국밥', '뜨끈한', '밥을 챙겨', '밥 한 그릇', '국 한 그릇', '끼니를 이어',
         'meal', 'warm meal', 'hot meal', 'soup', 'bowl of', 'ate', 'eating', 'fed him', 'feed*',
-        'breakfast', 'lunch', 'dinner', 'rice', 'food',
+        'breakfast', 'lunch', 'dinner', 'rice', 'food', 'buy a meal', 'bought himself', 'bought a meal',
+        'bought food', 'got a meal', 'had a meal', 'ate a meal', 'warm food', 'hot food',
+        'bowl of soup', 'proper meal', 'buy food', 'bought himself a',
       ],
     },
   ],
@@ -52,7 +65,7 @@ export default {
     {
       id: 'l2', needs: ['k2', 'k3'],
       label: { ko: '그 돈으로 따뜻한 한 끼를 사 먹었다', en: 'With that money he bought a warm meal' },
-      accept: ['돈으로 밥을 사', '돈으로 국밥', '돈으로 한 끼', 'bought a meal with', 'money on a meal'],
+      accept: ['돈으로 밥을 사', '돈으로 국밥', '돈으로 한 끼', '그 돈으로', '그 돈을', '받은 돈으로', 'bought a meal with', 'money on a meal', 'with the money', 'with that money', 'used it to buy', 'used the money'],
     },
   ],
   facts: [

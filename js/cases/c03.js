@@ -15,14 +15,17 @@ export default {
       label: { ko: '신월 — 달이 없는 밤', en: 'a new moon — no moon that night' },
       accept: [
         '신월', '삭', '달이 없', '달이 뜨지', '달이 안', '달 없는', '달이 없었', '초승달',
+        '달이 뜨는 날이 아니', '달이 떠 있는 날이 아니', '달이 뜨는 밤이 아니', '달이 안 뜨',
+        '달이 안 보', '달이 보이지 않', '달이 없던', '달빛이 없', '달이 뜨지 않는', '달이 없는 날',
+        '달이 없는 밤', '보름달이 아니', '달 없는 밤', '달이 떠 있지 않',
         'no moon', 'new moon', 'moonless', 'no full moon', 'moon was not', 'moon was absent',
-        'without a moon', 'no moon was out',
+        'without a moon', 'no moon was out', 'there was no moon', 'not a full moon',
       ],
     },
     {
       id: 'k2',
       label: { ko: '달력(월령) 확인', en: 'checking the calendar / moon phase' },
-      accept: ['달력', '력서', '천문', '음력', '월령', '달의 위상', '날짜를 확인', '날짜를 보', '달을 확인', 'almanac', 'calendar', 'lunar calendar', 'moon phase', 'phase of the moon', 'date'],
+      accept: ['달력', '력서', '천문', '음력', '월령', '달의 위상', '달의 모양', '날짜를 확인', '날짜를 보', '날짜', '달을 확인', '달력으로', '달력을 보', '달력을 넘겨', '달력을 펼쳐', '달이 없는 날', '보름달이 아', '신월', '월령을 확인', 'almanac', 'calendar', 'lunar calendar', 'moon phase', 'phase of the moon', 'moon phase for', 'phase', 'new moon', 'moonless', 'no moon', 'date'],
     },
     {
       id: 'k3',

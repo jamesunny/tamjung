@@ -15,9 +15,11 @@ export default {
       label: { ko: '4층이 없는 호텔', en: 'the hotel has no 4th floor' },
       accept: [
         '4층이 없', '4층 없', '4층은 없', '4층을 건너', '4를 건너', '4층 건너', '없는 4층',
+        '4층이 빠진', '4층을 빼', '4층이 존재하지', '4층이 없는', '4층을 생략',
         'no 4th floor', 'no fourth floor', 'fourth floor does not exist', 'fourth floor doesn t exist',
         'skips the fourth floor', 'skipped the fourth floor', 'floor 4 does not exist',
-        'no floor 4', 'fourth floor is missing', 'missing fourth floor',
+        'no floor 4', 'fourth floor is missing', 'missing fourth floor', 'no fourth', 'missing 4th floor',
+        '4th floor is skipped', 'skips floor four', 'no floor four',
       ],
     },
     {
@@ -25,8 +27,10 @@ export default {
       label: { ko: '404호는 존재하지 않는다', en: 'Room 404 does not exist' },
       accept: [
         '404호가 없', '404호 없', '404호는 없', '404호도 없', '404호가 존재하지', '404호는 존재하지',
-        '404호도', '존재하지 않', 'no room 404', 'room 404 does not exist', 'room 404 doesn t exist',
-        'room 404 doesnt exist', '404 does not exist', '404 room does not', 'there is no 404',
+        '404호도', '존재하지 않', '404호는', '404호가', '404호', '없는 방', '애초에 없',
+        'no room 404', 'room 404 does not exist', 'room 404 doesn t exist',
+        'room 404 doesnt exist', '404 does not exist', '404 room does not', 'there is no 404', '404',
+        'does not exist', 'doesn t exist', 'doesnt exist',
       ],
     },
     {

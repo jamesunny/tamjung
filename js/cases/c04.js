@@ -13,14 +13,19 @@ export default {
     {
       id: 'k1',
       label: { ko: '내기', en: 'a bet / wager' },
-      accept: ['내기', '내기를', '내기에서', '약속', '도박', 'bet', 'wager', 'dare', 'challenge', 'bargain'],
+      accept: ['내기', '내기를', '내기에서', '내기를 걸', '내기를 해', '내기를 하', '내기에서 이기', '약속', '도박', 'bet', 'wager', 'dare', 'challenge', 'bargain', 'made a bet', 'make a bet', 'had a bet', 'wager with', 'bet with'],
     },
     {
       id: 'k2',
       label: { ko: '가장 흔한 글자 e', en: 'the most common letter, E' },
       accept: [
         '가장 흔', '제일 흔', '가장 많', '제일 많', '가장 자주', '가장 많이', '가장 빈번',
+        '가장 자주 쓰', '가장 많이 쓰', '제일 자주 쓰', '제일 많이 쓰', '가장 흔하게', '제일 흔하게',
+        '가장 보편', '가장 흔한 글자',
         'most common', 'most frequent', 'most used', 'commonest', 'frequent letter',
+        'most often', 'appears most', 'appear most', 'most frequently', 'most popular letter',
+        'most common letter', 'most frequent letter', 'most used letter', 'letter that appears most',
+        'most commonly used', 'appears the most', 'used most', 'most widely used', 'appears most often',
       ],
     },
     {

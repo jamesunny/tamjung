@@ -13,24 +13,29 @@ export default {
     {
       id: 'k1',
       label: { ko: '글라이더 경력으로 활공', en: 'gliding on the captain’s glider experience' },
-      accept: ['활공', '글라이더', '무동력', 'glid*', 'glider', 'glider pilot', 'sailplane'],
+      accept: ['활공', '글라이더', '무동력', '엔진 없이', '엔진이 꺼진 채', '동력 없이', '활공하', '미끄러지듯', 'glid*', 'glider', 'glider pilot', 'sailplane', 'gliding', 'engine off', 'without engines', 'powerless'],
     },
     {
       id: 'k2',
       label: { ko: '연료 단위 착각으로 인한 계산 오류', en: 'a fuel unit mix-up and miscalculation' },
       accept: [
         '단위', '리터', '갤런', '파운드', '킬로그램', 'kg', 'lb', '계산', '착각', '환산', '오류',
-        '측정', 'fuel unit', 'unit', 'misread', 'conversion', 'calculation', 'pounds', 'kilograms',
+        '측정', '섞어', '헷갈', '혼동', '잘못 계산', '계산이 틀', '계산이 잘못', '단위를 섞',
+        '단위 실수', '환산 실수', '헷갈려', '혼돈', '단위 착각', '계산 착오', '단위를 헷갈',
+        'fuel unit', 'unit', 'misread', 'conversion', 'calculation', 'pounds', 'kilograms',
         'liters', 'gallons', 'miscalcul*', 'mix up', 'mixup', 'confus*', 'wrong units', 'unit mistake',
+        'litres', 'mixing units', 'mixed up units', 'unit conversion', 'math error', 'calculation error',
+        'confused litres', 'confused pounds', 'confused litres with gallons', 'fuel calculation',
       ],
     },
     {
       id: 'k3',
       label: { ko: '옛 공군 활주로', en: 'an old air-force runway' },
       accept: [
-        '활주로', '공군', '기지', '옛 비행장', '폐쇄', '옛 활주로', '활공장', 'runway', 'airbase',
+        '활주로', '공군', '기지', '옛 비행장', '폐쇄', '옛 활주로', '활공장', '옛 공군', 'runway', 'airbase',
         'air base', 'airfield', 'old runway', 'abandoned runway', 'former airbase',
-        'former air base', 'race track', 'drag strip',
+        'former air base', 'race track', 'drag strip', 'old airbase', 'old air force',
+        'disused runway', 'former runway', 'old airstrip', 'airstrip',
       ],
     },
   ],

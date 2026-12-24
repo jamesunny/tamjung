@@ -5,7 +5,7 @@
   "type": "module",
   "description": "탐정기록관 — a bilingual yes/no lateral-thinking detective casebook (static web game).",
   "scripts": {
-    "test": "node tests/judge.test.mjs",
+    "test": "node tests/judge.test.mjs && node tests/theory-leniency.test.mjs",
     "serve": "python3 -m http.server 8080"
   }
 }

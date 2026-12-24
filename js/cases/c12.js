@@ -14,9 +14,10 @@ export default {
       id: 'k1',
       label: { ko: '시차 — 다른 시간대', en: 'a time difference — another time zone' },
       accept: [
-        '시차', '시간대', '시간이 다', '다른 시각', '다른 시간', '다른 나라', '해외', 'time zone',
+        '시차', '시간대', '시간이 다', '다른 시각', '다른 시간', '다른 나라', '해외', '시간대가 다',
+        'time zone',
         'time difference', 'different time', 'another country', 'overseas', 'abroad',
-        'different time zone',
+        'different time zone', 'different time zones', 'time zones',
       ],
     },
     {
@@ -25,13 +26,13 @@ export default {
       accept: [
         '아들', '아드님', '군대', '군 복무', '복무', '해외에', '유학', '파병', '장교', '입대',
         '군인', 'son', 'in the army', 'army', 'military', 'service', 'stationed', 'deployed',
-        'abroad', 'studying abroad', 'child',
+        'abroad', 'studying abroad', 'child', 'son s time', 'son s time zone', 'his son s time',
       ],
     },
     {
       id: 'k3',
       label: { ko: '아들 시간에 맞춘 전화', en: 'calling his son at the right hour' },
-      accept: ['전화', '통화', '연락', '안부', 'call', 'phone', 'talk', 'ask how'],
+      accept: ['전화', '통화', '연락', '안부', '전화를 걸', '전화한다', '통화하', 'call', 'phone', 'talk', 'ask how', 'make a call', 'give a call', 'calls his son'],
     },
   ],
   links: [
