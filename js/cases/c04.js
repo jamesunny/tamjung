@@ -1,0 +1,100 @@
+export default {
+  id: 'c04', no: 4, difficulty: 'medium', category: 'art', par: 10, art: 'c04',
+  title: { ko: 'E를 쓰지 않은 소설가', en: 'The Novelist Who Never Wrote E' },
+  summary: {
+    ko: '200쪽 장편 원고 어디에도 알파벳 e가 단 한 번도 나오지 않았다. 작가는 왜 하필 e를 피했을까.',
+    en: 'Across 200 pages, the letter E never appears once. Why did the writer avoid exactly that letter?',
+  },
+  prompt: {
+    ko: '한 소설가가 200쪽 분량의 장편을 탈고했다. 편집자는 원고를 넘기다 깜짝 놀랐다. 어느 페이지에도 알파벳 ‘e’가 단 한 번도 나오지 않았기 때문이다. 작가는 왜 하필 e를 쓰지 않았을까?',
+    en: 'A novelist finished a 200-page novel. Flipping through the manuscript, his editor gasped: not once on any page did the letter “e” appear. Why did the writer avoid exactly that letter?',
+  },
+  keywords: [
+    {
+      id: 'k1',
+      label: { ko: '내기', en: 'a bet / wager' },
+      accept: ['내기', '내기를', '내기에서', '약속', '도박', 'bet', 'wager', 'dare', 'challenge', 'bargain'],
+    },
+    {
+      id: 'k2',
+      label: { ko: '가장 흔한 글자 e', en: 'the most common letter, E' },
+      accept: [
+        '가장 흔', '제일 흔', '가장 많', '제일 많', '가장 자주', '가장 많이', '가장 빈번',
+        'most common', 'most frequent', 'most used', 'commonest', 'frequent letter',
+      ],
+    },
+    {
+      id: 'k3',
+      label: { ko: '편집자', en: 'the editor' },
+      accept: ['편집자', '편집장', '출판사', 'editor', 'publisher'],
+    },
+  ],
+  links: [
+    {
+      id: 'l1', needs: ['k1', 'k2'],
+      label: { ko: '가장 흔한 글자를 빼고 장편을 쓰는 내기라서', en: 'A bet to write a whole novel without the most common letter' },
+      accept: ['가장 흔한 글자를 빼고 내기', 'bet without the most common letter'],
+    },
+    {
+      id: 'l2', needs: ['k1', 'k3'],
+      label: { ko: '편집자와의 내기에서 이기려고', en: 'To win a wager with his editor' },
+      accept: ['편집자와 내기', 'bet with his editor', 'editor and a bet'],
+    },
+  ],
+  facts: [
+    { id: 'f01', a: 'no', w: 1, p: ['글자를 모르', '글자를 몰', '알파벳을 모르', '알파벳을 몰', '문맹', '배우지 못', 'illiterate'],
+      r: { ko: '그는 글자를 누구보다 잘 아는 소설가입니다. 그래서 오히려 e를 피할 수 있었지요.', en: 'He is a novelist who knows letters better than anyone — which is exactly why he could avoid E.' } },
+    { id: 'f02', a: 'no', w: 2, p: ['타자기', '고장', 'e 키', '키가 망', '키보드', 'broken', 'break*', 'typewriter'],
+      r: { ko: '타자기는 멀쩡했습니다. 스스로 선택한 조건이었지요.', en: 'The typewriter was fine. The condition was self-imposed.' } },
+    { id: 'f03', a: 'no', w: 1, p: ['영어가 아니', '다른 언어', '외국어', '한글로', 'not english', 'another language', 'other language'],
+      r: { ko: '영어로 쓴 소설입니다.', en: 'The novel is written in English.' } },
+    { id: 'f04', a: 'yes', w: 1, p: ['바꿔', '다른 말', '다른 단어', '돌려', '우회', 'synonym', 'replace', 'substitute', 'reword', '바꾸어'],
+      r: { ko: 'e가 들어가는 단어는 동의어나 다른 표현으로 바꿔 썼습니다.', en: 'Every word containing E was swapped for a synonym or another phrasing.' } },
+    { id: 'f05', a: 'yes', w: 2, p: ['가장 흔', '제일 흔', '가장 많', '가장 자주', '가장 많이', '가장 빈번', 'most common', 'most frequent', 'most used', 'commonest'],
+      r: { ko: '영어에서 e는 가장 자주 쓰이는 글자입니다.', en: 'In English, E is the most frequently used letter.' } },
+    { id: 'f06', a: 'yes', w: 2, p: ['내기', '걸었', '약속을', '도박', 'bet', 'wager', 'dare'],
+      r: { ko: '편집자와의 내기였습니다. 200쪽을 e 없이 끝내면 이기는 조건이었지요.', en: 'It was a wager with his editor: finish 200 pages without a single E and win.' } },
+    { id: 'f07', a: 'yes', w: 1, p: ['이기', '승리', '상금', 'win'],
+      r: { ko: 'e를 쓰지 않고 끝내면 내기에서 이기는 것이었습니다.', en: 'Finish without using E and the bet is won.' } },
+    { id: 'f08', a: 'close', w: 1, p: ['출간', '출판', '판매', '베스트', '책을 내', 'publish'],
+      r: { ko: '핵심에 가깝습니다. 출간도 뜻이었겠지만, 그가 먼저 건 조건은 편집자와의 내기였습니다.', en: 'Close. Publication mattered too, but the condition he set first was a bet with his editor.' } },
+    { id: 'f09', a: 'no', w: 1, p: ['규칙', '법', '금지', '규정', 'rule', 'forbid', 'ban'],
+      r: { ko: '그런 규칙은 없었습니다. 스스로 정한 조건입니다.', en: 'No rule forced him. It was a condition of his own making.' } },
+    { id: 'f10', a: 'close', w: 1, p: ['실수', '두려', '겁', '불안', 'scared', 'afraid'],
+      r: { ko: '두려움 때문은 아닙니다. 그는 일부러 가장 어려운 조건을 골랐습니다.', en: 'Not fear. He deliberately picked the hardest condition he could find.' } },
+    { id: 'f11', a: 'no', w: 1, p: ['숨겼', '비밀', '감췄', 'hide'],
+      r: { ko: '숨긴 게 아니라 정말로 한 번도 쓰지 않았습니다.', en: 'He did not hide it — he genuinely never typed it.' } },
+    { id: 'f12', a: 'close', w: 1, p: ['누가 제안', '편집자가 제안', '편집자가 먼저', '누가 먼저'],
+      r: { ko: '핵심에 가깝습니다. 두 사람은 ‘가장 흔한 글자를 빼고 장편을 써낼 수 있겠느냐’로 내기를 걸었습니다.', en: 'Close. The two wagered on whether a whole novel could be written without the most common letter.' } },
+    { id: 'f13', a: 'close', w: 1, p: ['자존', '실력', '과시', '증명', 'show off', 'prove'],
+      r: { ko: '가까운 추측입니다. 실력을 증명하는 내기였으니 말이지요.', en: 'Close. It was a bet to prove his skill.' } },
+    { id: 'f14', a: 'irrelevant', w: 1, p: ['베스트셀러', '팔렸', '인기', '성공', 'bestseller', 'sold'],
+      r: { ko: '그 결과는 이 수수께끼와 상관없습니다. 다만 원고는 무사히 탈고되었습니다.', en: 'How it sold is beside the point here. The manuscript was finished, at least.' } },
+    { id: 'f15', a: 'no', w: 1, p: ['시인', 'poet'],
+      r: { ko: '장편을 쓴 소설가입니다.', en: 'A novelist — the author of a full-length novel.' } },
+  ],
+  chips: [
+    { ko: '그의 타자기가 고장 났나요?', en: 'Was his typewriter broken?' },
+    { ko: 'e는 영어에서 가장 흔한 글자인가요?', en: 'Is E the most common letter in English?' },
+    { ko: '그는 편집자와 내기를 했나요?', en: 'Did he make a bet with his editor?' },
+  ],
+  clues: [
+    { ko: '그는 글자를 몰라서 피한 게 아닙니다. 타자기가 고장 난 것도 아닙니다.', en: 'He did not avoid it out of ignorance, and the typewriter was not broken.' },
+    { ko: '그가 노린 건 ‘가장 어려운 조건’이었습니다. 영어에서 가장 자주 쓰이는 글자가 바로 e입니다.', en: 'He was after the hardest condition possible: the single most frequently used letter in English is E.' },
+    { ko: '그는 편집자와 내기를 걸었습니다. 가장 흔한 글자 e를 한 번도 쓰지 않고 장편을 끝내면 이기는 내기였습니다.', en: 'He made a bet with his editor: finish a whole novel without ever using the most common letter, E, and he wins.' },
+  ],
+  solution: {
+    ko: [
+      'e를 고른 건 실수가 아니라 계산이었습니다. 영어에서 가장 자주 쓰이는 글자가 e이기 때문에, e를 쓰지 않는 것이 가장 어려운 조건이었습니다.',
+      '소설가는 편집자와 내기를 걸었습니다. e를 단 한 번도 쓰지 않고 200쪽 장편을 완성하면 이기는 내기였지요. 그는 e가 들어가는 단어마다 동의어와 다른 표현을 찾아 바꿔 가며 끝내 탈고했고, 편집자는 그 원고를 넘기다 놀라고 말았습니다.',
+    ],
+    en: [
+      'Choosing E was not an accident — it was arithmetic. E is the most common letter in English, so leaving it out is the hardest condition there is.',
+      'The novelist had made a bet with his editor: finish a 200-page novel without using E even once, and he wins. He hunted down synonyms and alternate phrasings for every E-bearing word and finished the manuscript — leaving his editor gasping page after page.',
+    ],
+  },
+  sample: {
+    ko: '그는 편집자와 ‘영어에서 가장 흔한 글자인 e를 한 번도 쓰지 않고 장편을 쓰겠다’는 내기를 해서, e가 들어간 단어를 다른 말로 바꿔 가며 소설을 썼습니다.',
+    en: 'He had a bet with his editor that he could write a whole novel without the most common letter in English, E — so he replaced every word containing E with another expression.',
+  },
+};

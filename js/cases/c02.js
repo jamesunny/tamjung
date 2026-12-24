@@ -1,0 +1,105 @@
+export default {
+  id: 'c02', no: 2, difficulty: 'medium', category: 'mystery', par: 11, art: 'c02',
+  title: { ko: '거꾸로 도는 시계', en: 'The Clock That Runs Backwards' },
+  summary: {
+    ko: '골목 이발소의 벽시계는 바늘이 시계 반대 방향으로 돈다. 그런데 단골들은 그 시계로 정확한 시각을 읽었다.',
+    en: 'The wall clock in a small barbershop runs counter-clockwise — and yet the regulars read the correct time from it.',
+  },
+  prompt: {
+    ko: '골목 이발소의 벽시계는 바늘이 거꾸로, 시계 반대 방향으로 돈다. 그런데 단골들은 그 시계를 보고 정확한 시각을 알았고, 젊은 시계공은 그걸 보고 칭찬했다. 왜?',
+    en: 'The wall clock in a small barbershop runs backwards, counter-clockwise. Yet the regulars read the correct time from it, and a young watchmaker praised the idea. Why?',
+  },
+  keywords: [
+    {
+      id: 'k1',
+      label: { ko: '거울', en: 'the mirror' },
+      accept: ['거울', '비친', '비치', 'mirror', 'reflection', 'reflected', 'reflecting'],
+    },
+    {
+      id: 'k2',
+      label: { ko: '거꾸로(반대 방향) 도는 바늘', en: 'hands running backwards' },
+      accept: [
+        '거꾸로', '반대로', '반대 방향', '역방향', '역으로', '뒤로 돌', '뒤로 가', '반시계',
+        '시계 반대', 'backward', 'backwards', 'reverse', 'counter clockwise', 'counterclockwise',
+        'anticlockwise', 'opposite direction', 'mirror image', 'flipped direction',
+      ],
+    },
+    {
+      id: 'k3',
+      label: { ko: '손님 등 뒤 벽에 걸린 시계', en: 'the clock on the wall behind the customer' },
+      accept: [
+        '등 뒤', '뒤에 걸', '벽에 걸', '벽시계', '뒤쪽 벽', '뒤 벽', '손님 뒤', '뒤에 있',
+        'behind the customer', 'behind him', 'behind her', 'behind the chair', 'on the wall behind',
+        'wall behind', 'hangs behind', 'hung behind', 'behind the seat',
+      ],
+    },
+  ],
+  links: [
+    {
+      id: 'l1', needs: ['k1', 'k2'],
+      label: { ko: '거울에 비치면 방향이 뒤집히므로 → 시계를 거꾸로 돌게 만들었다', en: 'A mirror flips the direction → so the hands were made to run backwards' },
+      accept: ['거울에 비치면 방향', 'mirror flips', 'mirror reverses', 'reflection flips'],
+    },
+    {
+      id: 'l2', needs: ['k1', 'k3'],
+      label: { ko: '시계가 손님 등 뒤에 있어 → 손님은 거울에 비친 시계를 본다', en: 'The clock is behind the customer → so the customer reads it in the mirror' },
+      accept: ['등 뒤라 거울', 'behind so the mirror', 'behind and reads it in the mirror'],
+    },
+  ],
+  facts: [
+    { id: 'f01', a: 'yes', w: 1, p: ['시계가 거꾸로', '바늘이 거꾸로', '반대로 돈다', '거꾸로 도', '반대 방향', '뒤로 간다', '시계가 뒤로', 'reverse', 'run* backward', 'backwards', 'counter clockwise', 'counterclockwise'],
+      r: { ko: '바늘은 시계 반대 방향으로 돌아갑니다. 일부러 그렇게 만든 시계입니다.', en: 'The hands turn counter-clockwise — deliberately so.' } },
+    { id: 'f02', a: 'no', w: 1, p: ['고장', '망가', '부서', '수리', '고쳐', 'broken', 'out of order', 'repair'],
+      r: { ko: '고장이 아니라 의도한 설계입니다. 시계는 정확하게 움직입니다.', en: 'Not broken — designed that way. The clock keeps perfect time.' } },
+    { id: 'f03', a: 'yes', w: 2, p: ['거울', '비친', '비치', 'mirror', 'reflection'],
+      r: { ko: '이발소 벽에는 커다란 거울이 있습니다. 손님은 그 거울을 보며 시간을 읽습니다.', en: 'A large mirror hangs on the barbershop wall. The customer reads the time in it.' } },
+    { id: 'f04', a: 'yes', w: 1, p: ['벽에 걸', '벽시계', '벽에 있', '벽', 'wall'],
+      r: { ko: '시계는 손님의 등 뒤 벽에 걸려 있습니다.', en: 'The clock hangs on the wall behind the customer.' } },
+    { id: 'f05', a: 'no', w: 1, p: ['직접 보', '돌아보', '뒤를 보', '눈으로 보', '직접 볼', 'turn around', 'directly see', 'see it directly'],
+      r: { ko: '손님은 시계를 직접 볼 수 없습니다. 시계는 그의 등 뒤에 있으니까요.', en: 'The customer cannot see the clock directly. It is behind him.' } },
+    { id: 'f05b', a: 'no', w: 2, p: ['고개를 돌릴', '고개를 돌리', '돌릴 수 있', '고개를 움직', '움직일 수 있', '머리를 움직', 'turn his head', 'turn her head', 'move his head'],
+      r: { ko: '가위질 중인 손님은 고개를 돌릴 수 없습니다. 그래서 거울을 봅니다.', en: 'Mid-haircut, the customer cannot turn his head. So he looks at the mirror.' } },
+    { id: 'f06', a: 'no', w: 1, p: ['이발사가 시계', '이발사는 시계', '시계를 보는 건 이발사', '시계를 보는 사람은 이발사', '이발사용', 'for the barber', 'barber look'],
+      r: { ko: '시간을 궁금해하는 쪽은 의자에 앉은 손님입니다. 이발사는 손님의 머리를 보고 있지요.', en: 'The one wondering about the time is the customer in the chair. The barber is busy watching hair.' } },
+    { id: 'f07', a: 'yes', w: 1, p: ['손님을 위', '손님용', '손님이 시간', '손님이 보', '손님을 위해', 'for customers', 'for the customer'],
+      r: { ko: '손님이 거울 속에서 시간을 읽도록 배려한 장치입니다.', en: 'It is a courtesy so customers can read the time inside the mirror.' } },
+    { id: 'f08', a: 'yes', w: 1, p: ['바르게 보', '제대로 보', '거울 속', '거울에 비치면', '맞게 보', '올바르게 보', '똑바로 보', 'read correctly', 'looks right', 'appears correct', 'in the mirror'],
+      r: { ko: '거울에 한 번 비치면 방향이 한 번 더 뒤집혀, 바늘이 우리가 아는 방향으로 돌아옵니다.', en: 'Reflected once in the mirror, the direction flips again — and the hands turn the way we expect.' } },
+    { id: 'f09', a: 'no', w: 1, p: ['창문', '유리창', '창에 비', '창밖', 'window'],
+      r: { ko: '창이 아니라 거울입니다.', en: 'Not a window — a mirror.' } },
+    { id: 'f10', a: 'yes', w: 1, p: ['부탁', '요청', '주문', '의뢰', '이발소 주인이', '이발사가 시계공', 'asked the watchmaker', 'commission', 'request'],
+      r: { ko: '이발소 주인의 부탁으로 시계공이 만든 특별한 시계였습니다.', en: 'The watchmaker built it as a special favor for the barbershop owner.' } },
+    { id: 'f11', a: 'close', w: 1, p: ['선물', '시계공이 만들었다', '시계공이 제안', '이벤트', 'gift', 'present'],
+      r: { ko: '핵심에 가깝습니다. 이발소 주인이 부탁해 시계공이 만든 것이지요.', en: 'Close. It was made by a watchmaker at the barbershop owner’s request.' } },
+    { id: 'f12', a: 'no', w: 1, p: ['장식', '멋', '예쁘', '인테리어', '분위기', 'decoration', 'decor', 'ornament'],
+      r: { ko: '장식이 아니라 실제로 시간을 읽는 도구입니다.', en: 'Not decoration — it is a working timepiece.' } },
+    { id: 'f13', a: 'no', w: 1, p: ['숫자도 거꾸로', '숫자가 거꾸로', '숫자', 'numerals', 'numbers'],
+      r: { ko: '숫자는 정상이고, 바늘이 반대 방향으로 도는 것입니다.', en: 'The numerals are normal; only the hands turn the other way.' } },
+    { id: 'f14', a: 'irrelevant', w: 1, p: ['몇 층', '층수', '2층', '1층', '층', 'floor'],
+      r: { ko: '층수는 이 수수께끼와 상관없습니다.', en: 'The floor number has nothing to do with it.' } },
+  ],
+  chips: [
+    { ko: '시계는 고장 났나요?', en: 'Is the clock broken?' },
+    { ko: '이발소에 거울이 있나요?', en: 'Is there a mirror in the barbershop?' },
+    { ko: '손님은 고개를 돌릴 수 있나요?', en: 'Can the customer turn his head?' },
+  ],
+  clues: [
+    { ko: '시계는 고장 난 게 아닙니다. 바늘이 거꾸로 도는 건 일부러 그렇게 만든 것이지요.', en: 'The clock is not broken. The backwards hands were made that way on purpose.' },
+    { ko: '손님은 의자에 앉아 고개를 돌릴 수 없습니다. 대신 눈앞의 무언가를 봅니다. 그 안에 시계가 비칩니다.', en: 'Stuck in the chair, the customer cannot turn around. Instead he looks at something in front of him — and the clock is reflected there.' },
+    { ko: '손님은 커다란 거울 속에 비친 시계를 봅니다. 거울에 한 번 비치면 방향이 뒤집히므로, 시계가 거꾸로 돌면 오히려 정확한 시각이 보입니다.', en: 'He reads the clock reflected in the big mirror. A mirror flips left and right, so a clock that runs backwards reads correctly in it.' },
+  ],
+  solution: {
+    ko: [
+      '이발소의 벽시계는 손님의 등 뒤에 걸려 있습니다. 가위질을 받는 동안 손님은 고개를 돌릴 수 없어, 앞의 커다란 거울에 비친 시계를 봐야 했습니다. 그런데 거울에 비친 시계는 좌우가 뒤집혀 있어, 보통 시계로는 시각을 읽을 수가 없었지요.',
+      '그래서 시계공은 바늘이 시계 반대 방향으로 도는 시계를 특별히 만들었습니다. 거울에 한 번 비치면 방향이 다시 뒤집혀, 손님 눈에는 정확한 시각이 보이게 된 것입니다. 시계를 거꾸로 만든 건 고장이 아니라 손님을 향한 배려였습니다.',
+    ],
+    en: [
+      'The barbershop clock hangs on the wall behind the customer. Mid-haircut he cannot turn his head, so he has to read the clock in the big mirror in front of him. But a reflected clock is flipped left to right — an ordinary clock would be unreadable in it.',
+      'So the watchmaker built a clock whose hands travel counter-clockwise. Reflected once in the mirror, the direction flips back and the customer sees the correct time. The backwards clock was never broken — it was a kindness to the person in the chair.',
+    ],
+  },
+  sample: {
+    ko: '이발소의 시계는 손님의 등 뒤 벽에 걸려 있어서 손님은 거울에 비친 시계를 봅니다. 그래서 거울에 비치면 방향이 뒤집히는 것을 이용해 바늘이 거꾸로 도는 시계를 만든 것입니다.',
+    en: 'The clock hangs on the wall behind the customer, so the customer reads it in the mirror. Because a mirror flips the direction, the watchmaker made the hands run backwards so the reflected clock reads correctly.',
+  },
+};

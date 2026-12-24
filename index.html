@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>탐정기록관 — TAMJUNG ARCHIVE</title>
+  <meta name="description" content="예·아니오 질문으로 사건의 전말을 캐내는 측면추리 추리 게임. 12개의 창작 사건, 한국어·영어 지원, 오프라인 판정 엔진.">
+  <meta name="theme-color" content="#6d1b1b">
+  <meta property="og:title" content="탐정기록관 — TAMJUNG ARCHIVE">
+  <meta property="og:description" content="여덟 개의 질문, 한 장의 진실. 예·아니오 질문으로 사건의 전말을 캐내는 추리 기록물.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    window.__tamjungErrors = [];
+    window.addEventListener('error', function (e) { window.__tamjungErrors.push(String(e.message || e.error || 'error')); });
+    window.addEventListener('unhandledrejection', function (e) { window.__tamjungErrors.push('unhandledrejection: ' + String(e.reason)); });
+  </script>
+</head>
+<body>
+  <div id="app" class="app-root"></div>
+  <div id="modal-root" hidden></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <noscript>
+    <p style="max-width:640px;margin:40px auto;padding:20px;border:2px solid #2a1c14;background:#f8efdb;font-family:Georgia,serif;">
+      탐정기록관은 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용한 뒤 다시 열어 주세요.
+    </p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

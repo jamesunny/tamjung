@@ -1,0 +1,105 @@
+export default {
+  id: 'c12', no: 12, difficulty: 'easy', category: 'heart', par: 8, art: 'c12',
+  title: { ko: '두 개의 시계를 찬 남자', en: 'The Man With Two Watches' },
+  summary: {
+    ko: '할아버지는 양손목에 시계를 하나씩 찬다. 두 시계는 서로 다른 시각을 가리키는데, 그는 번갈아 보며 웃는다.',
+    en: 'A grandfather wears a watch on each wrist. They show different times — and he looks from one to the other with a smile.',
+  },
+  prompt: {
+    ko: '할아버지는 왼손목과 오른손목에 시계를 하나씩 차고 다닌다. 두 시계는 서로 다른 시각을 가리킨다. 그런데 그는 두 시계를 번갈아 보며 웃는다. 왜?',
+    en: 'A grandfather wears a watch on each wrist. The two watches show different times — and he looks from one to the other with a smile. Why?',
+  },
+  keywords: [
+    {
+      id: 'k1',
+      label: { ko: '시차 — 다른 시간대', en: 'a time difference — another time zone' },
+      accept: [
+        '시차', '시간대', '시간이 다', '다른 시각', '다른 시간', '다른 나라', '해외', 'time zone',
+        'time difference', 'different time', 'another country', 'overseas', 'abroad',
+        'different time zone',
+      ],
+    },
+    {
+      id: 'k2',
+      label: { ko: '먼 곳에 있는 아들', en: 'his son, far away' },
+      accept: [
+        '아들', '아드님', '군대', '군 복무', '복무', '해외에', '유학', '파병', '장교', '입대',
+        '군인', 'son', 'in the army', 'army', 'military', 'service', 'stationed', 'deployed',
+        'abroad', 'studying abroad', 'child',
+      ],
+    },
+    {
+      id: 'k3',
+      label: { ko: '아들 시간에 맞춘 전화', en: 'calling his son at the right hour' },
+      accept: ['전화', '통화', '연락', '안부', 'call', 'phone', 'talk', 'ask how'],
+    },
+  ],
+  links: [
+    {
+      id: 'l1', needs: ['k1', 'k2'],
+      label: { ko: '아들이 다른 시간대에 있어서 → 시계 하나를 아들 시간에 맞춰 두었다', en: 'His son is in another time zone → so one watch is set to the son’s time' },
+      accept: ['아들 시간에 맞춰', 'set to his son', 'set to the son'],
+    },
+    {
+      id: 'l2', needs: ['k1', 'k3'],
+      label: { ko: '아들 시간을 보며 → 말이 통하는 시간에 맞춰 전화한다', en: 'Watching the son’s time → he calls when they can both talk' },
+      accept: ['시간에 맞춰 전화', 'call at the right time', 'call when they are both awake'],
+    },
+  ],
+  facts: [
+    { id: 'f01', a: 'no', w: 2, p: ['고장', '망가', '멈춰', 'broken'],
+      r: { ko: '둘 다 정상입니다. 다만 서로 다른 시간대를 가리킬 뿐이지요.', en: 'Both are working fine. They just point to different time zones.' } },
+    { id: 'f02', a: 'close', w: 1, p: ['느리', '빠르', '시간이 틀려', '오차', 'slow', 'fast', 'wrong time'],
+      r: { ko: '핵심에 가깝습니다. 틀린 게 아니라 ‘다른 시간대’를 가리키는 것입니다.', en: 'Close. They are not wrong — they show a different time zone.' } },
+    { id: 'f03', a: 'yes', w: 2, p: ['해외', '다른 나라', '외국', '다른 시간대', '시차', 'abroad', 'overseas', 'another country', 'time zone', 'time difference'],
+      r: { ko: '한쪽은 아들이 있는 곳의 시간을 가리킵니다.', en: 'One of them shows the time where his son is.' } },
+    { id: 'f04', a: 'yes', w: 1, p: ['기다', '그리워', '아들', 'wait', 'waiting', 'miss'],
+      r: { ko: '아들이 있는 곳의 시간을 늘 곁에 두고 싶어 하는 것입니다.', en: 'He wants the time of the place his son lives close beside him.' } },
+    { id: 'f05', a: 'close', w: 1, p: ['군대', '군 복무', '군인', '입대', 'military', 'army', 'service'],
+      r: { ko: '가까운 추측입니다. 아들은 먼 곳에서 복무 중이라, 아버지와 시간대가 다릅니다.', en: 'Close. His son is serving far away, in a different time zone from his father.' } },
+    { id: 'f06', a: 'yes', w: 1, p: ['아들이 다른', '아들이 먼', '아들이 해외', '아들이 외국', '아들이 복무', '아들이 사', 'son lives', 'son is in'],
+      r: { ko: '아들은 한국보다 시간대가 다른 곳에 있습니다.', en: 'His son is somewhere in a different time zone from Korea.' } },
+    { id: 'f07', a: 'yes', w: 1, p: ['아들 시간', '아들 쪽', '아들 시계', '아들의 시각', '아들 시간대', 'son s time', 'his time', 'son s watch'],
+      r: { ko: '한쪽 시계는 언제나 아들 쪽 시간에 맞춰져 있습니다.', en: 'One watch is always set to his son’s side of the world.' } },
+    { id: 'f08', a: 'yes', w: 2, p: ['전화', '통화', '연락', 'call', 'phone', 'text'],
+      r: { ko: '아들이 일어나 있는 시간에 맞춰 전화를 겁니다. 서로 말이 통하는 시간을 찾으려고요.', en: 'He calls at an hour when his son is awake — so they can actually talk.' } },
+    { id: 'f09', a: 'no', w: 1, p: ['안 움직', '시계가 멈', 'stopped', 'frozen'],
+      r: { ko: '두 시계 모두 잘 움직입니다.', en: 'Both watches are ticking merrily along.' } },
+    { id: 'f10', a: 'no', w: 1, p: ['시계공', '수리', '시계집', 'watchmaker', 'repairman'],
+      r: { ko: '평범한 할아버지입니다.', en: 'He is just an ordinary grandfather.' } },
+    { id: 'f11', a: 'close', w: 1, p: ['잊어', '기억', '건망', 'forget', 'amnesia', 'memory'],
+      r: { ko: '가까운 추측입니다. 잊지 않으려는 마음이 담긴 두 시계이지만, 건망증 때문은 아닙니다.', en: 'Close. Those watches hold a careful memory, but not because of forgetfulness.' } },
+    { id: 'f12', a: 'close', w: 1, p: ['선물', '받은', '물려', 'gave', 'gift', 'present'],
+      r: { ko: '가까운 추측입니다. 한쪽은 아들이 떠나며 남긴 시계일 것입니다.', en: 'Close. One of them was probably left behind by his son when he went away.' } },
+    { id: 'f13', a: 'irrelevant', w: 1, p: ['은퇴', '직업', '일을', 'retired', 'job', 'work'],
+      r: { ko: '그의 직업은 이 수수께끼와 상관없습니다.', en: 'His job has nothing to do with it.' } },
+    { id: 'f14', a: 'yes', w: 1, p: ['보고 싶', '그리', '보고싶', 'miss'],
+      r: { ko: '한 번도 말하지 않아도, 두 시계가 그 마음을 대신하고 있습니다.', en: 'He never says it aloud — the two watches say it for him.' } },
+    { id: 'f15', a: 'yes', w: 1, p: ['왼손', '왼쪽', 'left wrist', 'left hand'],
+      r: { ko: '한쪽은 자기 시간, 다른 한쪽은 아들 시간을 위한 시계입니다.', en: 'One wrist is his own time; the other is his son’s.' } },
+  ],
+  chips: [
+    { ko: '두 시계는 모두 고장 나 있나요?', en: 'Are both watches broken?' },
+    { ko: '한 시계는 해외 시간인가요?', en: 'Does one watch show an overseas time?' },
+    { ko: '그는 아들에게 전화를 거나요?', en: 'Does he call his son?' },
+  ],
+  clues: [
+    { ko: '두 시계는 고장 난 게 아닙니다. 둘 다 제시간대로 가고 있습니다. 다만 서로 다른 시간대일 뿐이지요.', en: 'Neither watch is broken. Both keep proper time — in two different time zones.' },
+    { ko: '아버지에게는 시간대가 다른 곳에 사는 사람이 하나 있습니다. 바로 아들입니다.', en: 'There is one person in the father’s life who lives in another time zone: his son.' },
+    { ko: '한쪽은 한국 시간, 다른 한쪽은 아들이 있는 곳의 시간입니다. 그는 아들 시간을 보며 말이 통하는 시간에 맞춰 전화를 겁니다.', en: 'One watch is Korean time; the other is his son’s time. He watches the second one so he can call when they can both talk.' },
+  ],
+  solution: {
+    ko: [
+      '두 시계는 고장 난 것이 아니었습니다. 한쪽은 할아버지가 사는 한국 시간이었고, 다른 한쪽은 먼 곳에 있는 아들의 시간이었습니다. 아들이 한국과 시간대가 다른 곳에 살고 있어서, 두 사람의 ‘지금’은 늘 서로 다릅니다.',
+      '할아버지는 아들 시간을 보면서, 아들이 깨어 있고 말이 통하는 시간을 알맞게 골라 전화를 겁니다. 서로 다른 두 시각을 번갈아 보며 웃는 건, 그만큼 아들을 자주 생각하고 있다는 뜻이었지요.',
+    ],
+    en: [
+      'Neither watch was broken. One keeps Korean time, where the grandfather lives; the other keeps his son’s time, far away. Because his son lives in a different time zone, their “now” is never the same.',
+      'Watching his son’s watch, the grandfather knows exactly when the boy is awake and they can talk, and he picks up the phone at just the right hour. The two faces with two different times are his quiet way of keeping his son close.',
+    ],
+  },
+  sample: {
+    ko: '한 시계는 한국 시간이고, 다른 한 시계는 시간대가 다른 곳에 있는 아들의 시간에 맞춰져 있습니다. 그래서 그는 아들 시간을 확인하며 말이 통하는 시간에 맞춰 전화를 겁니다.',
+    en: 'One watch shows Korean time and the other is set to the time zone where his son lives, so he can call at a time when they are both awake.',
+  },
+};

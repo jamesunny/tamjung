@@ -1,0 +1,107 @@
+export default {
+  id: 'c08', no: 8, difficulty: 'easy', category: 'dining', par: 8, art: 'c08',
+  title: { ko: '어둠 속의 만찬', en: 'Dinner in the Dark' },
+  summary: {
+    ko: '메뉴가 없는 유명 식당. 손님은 음식을 다 먹고 나서야 오늘의 메뉴가 적힌 종이를 받는다. 그런데 예약은 몇 달 전에 마감된다.',
+    en: 'A famous restaurant with no menu. Guests get the slip of the night’s dishes only after they finish eating — and it is booked out months ahead.',
+  },
+  prompt: {
+    ko: '동네에 메뉴가 없는 유명 식당이 있다. 손님은 음식을 다 먹고 나서야 오늘의 메뉴가 적힌 종이를 받는다. 그런데 예약은 몇 달 전에 마감된다. 이 식당의 비밀은?',
+    en: 'A famous restaurant has no menu. Guests only receive the slip with the night’s dishes after they finish eating — yet reservations are booked out months ahead. What is the secret of the restaurant?',
+  },
+  keywords: [
+    {
+      id: 'k1',
+      label: { ko: '불을 끈 어둠 속 식사', en: 'eating in the dark' },
+      accept: [
+        '어둠', '어두', '캄캄', '불을 끄', '불이 꺼', '소등', '암전', '눈을 가', '가린', '안대',
+        '보지 못', 'dark', 'darkness', 'lights out', 'no lights', 'blindfold', 'pitch black',
+        'blackout', 'dark room', 'in the dark',
+      ],
+    },
+    {
+      id: 'k2',
+      label: { ko: '메뉴를 숨기고 나중에 공개', en: 'hiding the menu until after the meal' },
+      accept: [
+        '메뉴를 숨', '메뉴를 감', '메뉴를 가', '비밀 메뉴', '숨기', '맛을 맞', '맛으로', '향으로',
+        '메뉴를 알려', '메뉴를 공개', '메뉴를 나중', '메뉴 공개', '메뉴를 모르', '메뉴가 보이지',
+        '메뉴를 볼 수 없', 'guess', 'blind tasting', 'hide the menu', 'hidden menu', 'secret menu',
+        'mystery menu', 'menu cannot be seen', 'can not see the menu', 'cannot see the menu',
+        'menu is hidden', 'revealed after', 'after the meal', 'menu is revealed',
+      ],
+    },
+    {
+      id: 'k3',
+      label: { ko: '미각·후각에 집중', en: 'focusing on taste and smell' },
+      accept: ['미각', '후각', '감각', '집중', '시각을', '다른 감각', 'taste', 'smell', 'senses', 'focus', 'heighten', 'aroma'],
+    },
+  ],
+  links: [
+    {
+      id: 'l1', needs: ['k1', 'k3'],
+      label: { ko: '불을 꺼 어둠 속에서 먹게 해서 → 미각과 후각에 집중하게 된다', en: 'Eating in the dark → taste and smell are sharpened' },
+      accept: ['어둠 속에서 미각', 'dark sharpens', 'dark so taste'],
+    },
+    {
+      id: 'l2', needs: ['k1', 'k2'],
+      label: { ko: '어둠 속이라 메뉴가 보이지 않아 → 다 먹고 나서 메뉴를 알려 준다', en: 'In the dark the menu cannot be seen → so it is revealed after the meal' },
+      accept: ['어둠이라 메뉴', 'dark so the menu', 'menu revealed after the meal'],
+    },
+  ],
+  facts: [
+    { id: 'f01', a: 'yes', w: 2, p: ['어둡', '어둠', '불을 끄', '불이 꺼', '캄캄', '암전', 'dark'],
+      r: { ko: '내부는 손님 얼굴도 보이지 않을 만큼 어둡습니다.', en: 'Inside it is so dark you cannot make out the face across the table.' } },
+    { id: 'f02', a: 'close', w: 1, p: ['눈을 가', '안대', '가리고', 'blindfold'],
+      r: { ko: '가까운 추측입니다. 눈을 가리기도 하지만, 식당 전체의 불을 꺼 어둠 속에서 식사합니다.', en: 'Close. Some do wear blindfolds, but here the whole dining room simply goes dark.' } },
+    { id: 'f03', a: 'no', w: 2, p: ['미리 알', '먼저 알', '소개', '설명해 주', '메뉴판', 'menu before', 'tell them the menu', 'tell you the menu', 'tell the menu', 'read the menu', 'menu in advance', 'in advance'],
+      r: { ko: '메뉴는 식사가 끝난 뒤에야 공개됩니다.', en: 'The menu is revealed only after the meal is over.' } },
+    { id: 'f04', a: 'no', w: 1, p: ['고를 수 있', '고르', '주문하', 'choose', 'order'],
+      r: { ko: '손님은 그날 나오는 요리를 그대로 받습니다.', en: 'Guests simply receive whatever the kitchen has prepared that night.' } },
+    { id: 'f05', a: 'yes', w: 1, p: ['어둠', '어두', '불을 끄', '불이 꺼', '암전', 'dark', 'darkness', 'lights out'],
+      r: { ko: '어둠 속에서 식사하는 것이 이 식당의 핵심입니다.', en: 'Eating in the dark is the whole point of this restaurant.' } },
+    { id: 'f06', a: 'yes', w: 2, p: ['집중', '미각', '후각', '감각', '맛에', '향에', 'focus', 'senses', 'taste', 'smell', 'heighten'],
+      r: { ko: '시각을 빼앗기면 미각과 후각이 훨씬 예민해집니다.', en: 'Take away sight and taste and smell grow far sharper.' } },
+    { id: 'f07', a: 'yes', w: 1, p: ['맞히', '추측', '게임', '퀴즈', '정체', '무엇인지', 'guess', 'identify', 'quiz'],
+      r: { ko: '손님들은 무엇을 먹었는지 짐작해 보며 즐깁니다.', en: 'Guests have fun guessing what they have just eaten.' } },
+    { id: 'f08', a: 'close', w: 1, p: ['시각장애', '앞을 못 보', '맹인', 'blind server', 'blind staff', 'blind waiter'],
+      r: { ko: '핵심에 가깝습니다. 어둠 속을 능숙하게 오가는 종업원이 있는 식당도 많지만, 이 식당의 비밀은 어둠과 메뉴에 있습니다.', en: 'Close. Many dark restaurants employ blind servers, but this restaurant’s secret is the darkness and the hidden menu.' } },
+    { id: 'f09', a: 'yes', w: 1, p: ['호기심', '재미', '놀라움', '경험', '기대', 'surprise', 'fun', 'experience', 'curious'],
+      r: { ko: '무엇이 나올지 모르는 기대감이 이 식당의 즐거움이지요.', en: 'The anticipation of not knowing what will arrive is the pleasure of the place.' } },
+    { id: 'f10', a: 'no', w: 1, p: ['속이', '사기', '거짓', '바가지', 'cheat', 'scam', 'trick'],
+      r: { ko: '속이는 게 아니라, 맛으로 즐기는 놀이를 설계한 것입니다.', en: 'Nobody is being cheated — it is a game designed to be enjoyed through taste.' } },
+    { id: 'f11', a: 'yes', w: 1, p: ['종이', '카드', '식사 후', '먹고 나서', '다 먹고', 'after', 'slip', 'card', 'paper'],
+      r: { ko: '식사를 마치면 오늘의 메뉴가 적힌 종이를 받습니다.', en: 'When the meal ends, guests get the slip listing what they ate.' } },
+    { id: 'f12', a: 'no', w: 1, p: ['불을 켜', '밝게', '조명', '켜 달', 'lights on', 'turn on the light'],
+      r: { ko: '일부러 불을 끈 곳이라, 그렇게 요청하는 손님은 없습니다.', en: 'The lights are off on purpose — nobody asks for them to be turned on.' } },
+    { id: 'f13', a: 'irrelevant', w: 1, p: ['비싸', '가격', '값', 'expensive', 'price', 'cheap'],
+      r: { ko: '가격은 이 수수께끼와 상관없습니다.', en: 'The price has nothing to do with this one.' } },
+    { id: 'f14', a: 'irrelevant', w: 1, p: ['시골', '서울', '어디에', '위치', 'location', 'city', 'countryside'],
+      r: { ko: '위치는 상관없습니다.', en: 'Location is irrelevant.' } },
+    { id: 'f15', a: 'yes', w: 1, p: ['예약', 'booked', 'reservation'],
+      r: { ko: '예약은 몇 달 전에 마감됩니다. 다들 이 어둠의 경험을 기다리니까요.', en: 'Reservations close months ahead — everyone is waiting for this dark experience.' } },
+  ],
+  chips: [
+    { ko: '식당은 실제로 어둡나요?', en: 'Is the restaurant actually dark?' },
+    { ko: '메뉴를 미리 알려 주나요?', en: 'Do they tell you the menu in advance?' },
+    { ko: '어둠은 맛과 향에 집중하게 하려는 건가요?', en: 'Is the darkness meant to sharpen taste and smell?' },
+  ],
+  clues: [
+    { ko: '이 식당의 비밀은 ‘무엇을 먹는지 보이지 않는 것’입니다.', en: 'The secret is that you cannot see what you are eating.' },
+    { ko: '식당의 불은 꺼져 있습니다. 시각을 빼앗으면 미각과 후각이 더 예민해집니다.', en: 'The lights are out. Take away sight and taste and smell grow sharper.' },
+    { ko: '어둠 속에서는 메뉴판도 보이지 않지요. 손님은 음식을 다 먹고 나서야 오늘의 메뉴를 종이로 받습니다.', en: 'In the dark there is no reading a menu. Guests get the list of dishes on paper only after they finish.' },
+  ],
+  solution: {
+    ko: [
+      '이 식당은 ‘어둠 속의 식당’입니다. 손님이 들어오면 직원이 불을 모두 끄고, 손님은 앞이 보이지 않는 어둠 속에서 식사를 합니다. 시각이 차단되자 미각과 후각이 놀랄 만큼 예민해집니다.',
+      '메뉴도 미리 보여 주지 않습니다. 어차피 볼 수 없기도 하거니와, 무엇이 나올지 모르는 상태에서 맛과 향으로 음식을 맞히는 것이 이곳의 놀이이기 때문입니다. 그래서 손님은 다 먹고 난 뒤에야 오늘의 메뉴가 적힌 종이를 받습니다.',
+    ],
+    en: [
+      'This is a restaurant in the dark. When guests are seated the staff turn out every light, and the meal is eaten in pitch blackness. With sight removed, taste and smell become astonishingly keen.',
+      'Nor is the menu shown beforehand — partly because nobody could read it anyway, and partly because guessing each dish by taste and aroma is the game. Only after the last plate is cleared do guests receive the slip listing what they ate.',
+    ],
+  },
+  sample: {
+    ko: '이 식당은 불을 꺼 어둠 속에서 식사합니다. 시각을 빼앗어 미각과 후각에 집중하게 하고, 메뉴가 보이지 않으니 다 먹고 나서야 오늘의 메뉴를 알려 주는 것입니다.',
+    en: 'The restaurant turns the lights out so guests eat in the dark, which sharpens taste and smell. Because the menu cannot be seen, guests receive it only after the meal.',
+  },
+};

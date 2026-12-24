@@ -1,0 +1,105 @@
+export default {
+  id: 'c03', no: 3, difficulty: 'medium', category: 'crime', par: 11, art: 'c03',
+  title: { ko: '달이 없던 밤의 증언', en: 'Testimony of a Moonless Night' },
+  summary: {
+    ko: '“그날 밤 11시, 창밖의 보름달 덕분에 범인의 얼굴을 봤습니다.” 탐정은 달력을 한 장 넘겨 보고 그녀가 거짓말을 하고 있음을 알았다.',
+    en: '“At eleven that night, the bright full moon let me see the killer’s face.” The detective turned one calendar page and knew she was lying.',
+  },
+  prompt: {
+    ko: '한밤의 살인 사건. 목격자가 법정에서 이렇게 증언했다. “그날 밤 11시, 창밖의 밝은 보름달 덕분에 범인의 얼굴을 또렷이 봤습니다.” 탐정은 달력을 한 장 넘겨 보더니, 그녀가 거짓말을 하고 있다는 걸 알아챘다. 어떻게?',
+    en: 'A midnight murder. A witness testified: “At eleven o’clock that night, the bright full moon outside the window let me see the killer’s face clearly.” The detective flipped one page of a calendar and knew she was lying. How?',
+  },
+  keywords: [
+    {
+      id: 'k1',
+      label: { ko: '신월 — 달이 없는 밤', en: 'a new moon — no moon that night' },
+      accept: [
+        '신월', '삭', '달이 없', '달이 뜨지', '달이 안', '달 없는', '달이 없었', '초승달',
+        'no moon', 'new moon', 'moonless', 'no full moon', 'moon was not', 'moon was absent',
+        'without a moon', 'no moon was out',
+      ],
+    },
+    {
+      id: 'k2',
+      label: { ko: '달력(월령) 확인', en: 'checking the calendar / moon phase' },
+      accept: ['달력', '력서', '천문', '음력', '월령', '달의 위상', '날짜를 확인', '날짜를 보', '달을 확인', 'almanac', 'calendar', 'lunar calendar', 'moon phase', 'phase of the moon', 'date'],
+    },
+    {
+      id: 'k3',
+      label: { ko: '거짓 증언 · 목격자가 범인', en: 'false testimony — the witness is the killer' },
+      accept: [
+        '거짓', '위증', '거짓말', '거짓 증언', '조작', '꾸며', '범인이 그녀', '목격자가 범인',
+        '증인이 범인', '그녀가 범인', '그녀가 죽', '그녀가 살해', '목격자 자신', '목격자가 바로 범인',
+        'lie', 'lying', 'lied', 'false testimony', 'false', 'fabricat', 'witness is the killer',
+        'witness was the killer', 'witness herself is the killer', 'witness herself', 'she is the killer',
+        'she did it', 'she killed', 'witness did it',
+      ],
+    },
+  ],
+  links: [
+    {
+      id: 'l1', needs: ['k1', 'k2'],
+      label: { ko: '달력을 확인해 보니 그날은 신월이라 달이 없었다', en: 'The calendar showed a new moon — no moon in the sky' },
+      accept: ['달력을 보니 신월', 'calendar showed a new moon', 'calendar said new moon'],
+    },
+    {
+      id: 'l2', needs: ['k1', 'k3'],
+      label: { ko: '달이 없었는데 달을 봤다는 증언은 거짓 → 목격자가 범인이다', en: 'No moon, yet she claimed to see it → her testimony is false → she is the killer' },
+      accept: ['달이 없는데 달을 봤', 'no moon but she saw', 'no moon so her testimony is false'],
+    },
+  ],
+  facts: [
+    { id: 'f01', a: 'no', w: 1, p: ['흐렸', '구름', '비가', '흐린', '날씨가 나빴', 'bad weather', 'cloudy', 'rained', 'rainy'],
+      r: { ko: '그날 밤 하늘은 맑았습니다. 문제는 달이었지요.', en: 'The sky was clear that night. The problem was the moon.' } },
+    { id: 'f02', a: 'yes', w: 1, p: ['맑', '갰', '깨끗한 하늘', 'clear'],
+      r: { ko: '구름 한 점 없는 맑은 밤이었습니다. 그래서 더욱 수상하지요.', en: 'It was a cloudless, clear night. Which makes it all the more suspicious.' } },
+    { id: 'f03', a: 'no', w: 2, p: ['달이 떴', '달이 떠', '달이 보', '달을 봤', '달빛', '보름달', '달이 있', '달이 있었', '달', 'moon'],
+      r: { ko: '그날 밤 그 시간, 하늘에는 달이 없었습니다.', en: 'At that hour that night, there was no moon in the sky.' } },
+    { id: 'f04', a: 'no', w: 2, p: ['보름', '만월', 'full moon'],
+      r: { ko: '보름은커녕 초승달조차 없는 날이었습니다.', en: 'Far from a full moon — there was not even a crescent.' } },
+    { id: 'f05', a: 'yes', w: 2, p: ['신월', '삭', '월령', '달의 위상', 'new moon', 'moon phase', 'phase of the moon'],
+      r: { ko: '그날은 신월이었습니다. 달이 태양과 같은 방향에 있어, 밤하늘에 보이지 않지요.', en: 'That night was a new moon — the moon sat on the same side as the sun, invisible in the night sky.' } },
+    { id: 'f06', a: 'yes', w: 1, p: ['달력', '력서', '천문', '날짜를 보', '날짜를 확인', 'calendar', 'almanac', 'date'],
+      r: { ko: '탐정은 그날의 날짜와 월령을 확인했습니다.', en: 'The detective checked the date and the phase of the moon.' } },
+    { id: 'f07', a: 'no', w: 1, p: ['다른 사람', '다른 목격', '이웃', '주민', '사람들이 보', '누구도', '아무도', 'anyone else', 'others', 'other people'],
+      r: { ko: '그날 밤 달을 본 사람은 그녀뿐이었습니다.', en: 'She was the only person who claimed to have seen the moon that night.' } },
+    { id: 'f08', a: 'yes', w: 2, p: ['거짓말', '거짓', '위증', '꾸며', '조작', 'lying', 'lie', 'false', 'fabricat'],
+      r: { ko: '그녀의 증언은 사실이 아닙니다.', en: 'Her testimony is not true.' } },
+    { id: 'f09', a: 'yes', w: 2, p: ['목격자가 범인', '목격자가 바로 범인', '목격자가 실제로', '목격자 자신', '목격자 본인', '증인이 범인', '증인 자신', '범인이 그녀', '그녀가 범인', '그 여자가 범인', '그녀가 죽', '그녀가 살해', 'witness is the killer', 'witness was the killer', 'witness herself', 'she is the killer', 'she did it', 'she killed', 'witness did it', 'the killer is the witness'],
+      r: { ko: '달이 없었다는 걸 몰랐던 탓에, 그녀는 자신이 지어낸 이야기에 스스로 걸렸습니다.', en: 'Not knowing the moon was absent, she tripped over her own invented story.' } },
+    { id: 'f10', a: 'close', w: 1, p: ['창가', '창문 앞', '창 앞', '창 밖을', '창밖을', 'by the window', 'at the window'],
+      r: { ko: '그녀는 창밖을 봤다고 주장했지만, 그 밤 그 창에는 달이 없었습니다.', en: 'She claimed to look out the window — but that night there was no moon beyond it.' } },
+    { id: 'f11', a: 'no', w: 1, p: ['남자', '남성', 'male', 'man'],
+      r: { ko: '범인은 목격자 자신, 곧 그 여성입니다.', en: 'The killer is the witness herself — a woman.' } },
+    { id: 'f12', a: 'yes', w: 1, p: ['11시', '열한 시', '11 o clock', 'eleven'],
+      r: { ko: '증언한 시각은 밤 11시였습니다.', en: 'The stated hour was eleven at night.' } },
+    { id: 'f13', a: 'irrelevant', w: 1, p: ['겨울', '여름', '봄', '가을', '계절', 'season'],
+      r: { ko: '계절은 이 수수께끼와 상관없습니다.', en: 'The season has nothing to do with it.' } },
+    { id: 'f14', a: 'yes', w: 1, p: ['별이', '별을', '별은', '별도', 'stars', 'star'],
+      r: { ko: '별은 총총했습니다. 다만 달만 없었지요.', en: 'The stars were out in force. Only the moon was missing.' } },
+  ],
+  chips: [
+    { ko: '그날 밤 달이 떴나요?', en: 'Was the moon out that night?' },
+    { ko: '그날은 보름이었나요?', en: 'Was that night a full moon?' },
+    { ko: '목격자는 거짓말을 하고 있나요?', en: 'Is the witness lying?' },
+  ],
+  clues: [
+    { ko: '그날 밤은 구름 한 점 없이 맑았습니다. 그런데도 그녀만 달을 보았다고 합니다.', en: 'That night was perfectly clear. Yet she alone claims to have seen the moon.' },
+    { ko: '탐정이 달력을 넘겨 본 건 날짜의 ‘월령’, 곧 달의 위상을 확인하기 위해서였습니다.', en: 'The detective opened the calendar for one reason: to check the moon’s phase for that date.' },
+    { ko: '그날은 신월, 밤하늘에 달이 없는 날이었습니다. 그녀는 달을 보지 못했습니다. 지어낸 증언에 스스로 걸린 목격자가 곧 범인입니다.', en: 'It was a new moon — a night with no moon at all. She saw no moon. The invented testimony trapped her, and the witness is the killer.' },
+  ],
+  solution: {
+    ko: [
+      '탐정은 달력을 펼쳐 그날의 월령을 확인했습니다. 그날은 신월(삭)이었습니다. 달이 태양과 같은 방향에 있어, 밤하늘에는 초승달조차 뜨지 않는 날이었지요. 게다가 그 밤은 구름 한 점 없는 맑은 날이었으니, 달이 가려졌을 핑계도 없었습니다.',
+      '그런데 목격자는 “보름달 덕분에 범인의 얼굴을 봤다”고 증언했습니다. 달을 볼 수 없었던 밤에 달을 보았다는 말은 곧 거짓말이고, 그 거짓말로 자신이 범인임을 스스로 드러낸 것입니다.',
+    ],
+    en: [
+      'The detective opened the calendar and checked the moon’s phase for that date. It was a new moon: the moon sat on the same side as the sun, so not even a crescent rose that night. And the sky was clear, with no clouds to blame.',
+      'Yet the witness testified that she saw the killer’s face “by the light of the full moon.” Claiming to see a moon on a night with no moon could only be a lie — and the lie pointed straight back at her.',
+    ],
+  },
+  sample: {
+    ko: '탐정이 달력을 확인해 보니 그날 밤은 신월이라 달이 없었습니다. 그래서 달을 보았다는 증언은 거짓이고, 목격자가 바로 범인입니다.',
+    en: 'The detective checked the calendar: that night was a new moon, so there was no moon in the sky. Because the witness claimed she saw the moon, her testimony is false — the witness herself is the killer.',
+  },
+};

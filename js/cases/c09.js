@@ -1,0 +1,113 @@
+export default {
+  id: 'c09', no: 9, difficulty: 'hard', category: 'crime', par: 14, art: 'c09',
+  title: { ko: '타자기의 마지막 문장', en: "The Typewriter's Last Line" },
+  summary: {
+    ko: '잠긴 서재에서 발견된 작가. 타자기에는 “내 손으로 이 모든 것을 끝내겠다”는 유서가 걸려 있었다. 경찰은 타자기 뚜껑을 열어 보고 즉시 타살이라고 결론지었다.',
+    en: 'A writer found dead in a locked study, a “suicide note” in the typewriter. The detective lifted the machine’s cover and at once ruled it murder.',
+  },
+  prompt: {
+    ko: '폭풍우 치던 밤, 작가가 잠긴 서재에서 숨진 채 발견됐다. 책상 위 타자기에는 “내 손으로 이 모든 것을 끝내겠다”는 유서가 걸려 있었다. 경찰은 타자기 뚜껑을 열어 보더니, 즉시 타살이라고 결론지었다. 무엇을 보았을까? (유서는 한글로 찍혀 있었다.)',
+    en: 'On a stormy night, a writer was found dead in his locked study. In the typewriter on his desk hung a “suicide note,” typed in Korean: “내 손으로 이 모든 것을 끝내겠다” — “With my own hand I will end all of this.” The detective opened the typewriter’s cover and at once ruled it murder. What did they see? (The note was typed in Korean.)',
+  },
+  keywords: [
+    {
+      id: 'k1',
+      label: { ko: '타자기 ‘ㅇ’ 타자 막대가 막힘', en: 'the ㅇ typebar is jammed' },
+      accept: [
+        '타자 막대', '타자막대', '막혀', '막힌', '막힘', '걸려', '걸린', '고장', '부러', '눌리지 않',
+        '작동하지 않', '찍지 못', '찍을 수 없', 'typebar', 'jammed', 'stuck', 'broken',
+        'cannot strike', 'can not strike', 'would not strike', 'could not strike', 'failed to strike',
+      ],
+    },
+    {
+      id: 'k2',
+      label: { ko: '유서에 찍힌 ‘ㅇ’ 글자', en: 'the letter ㅇ printed on the note' },
+      accept: [
+        'ㅇ이 찍', 'ㅇ이 선명', 'ㅇ이 또렷', 'ㅇ이 들어', 'ㅇ이 있', 'ㅇ 글자', '글자 ㅇ',
+        'ㅇ을 포함', 'ㅇ', '이응', 'letter ㅇ', 'ieung', 'vowel ㅇ', 'circle letter', 'the letter o',
+      ],
+    },
+    {
+      id: 'k3',
+      label: { ko: '다른 기계로 찍은 위조 유서', en: 'a forged note typed on another machine' },
+      accept: [
+        '위조', '다른 타자기', '다른 기계', '다른 곳에서 찍', '따로 찍', '미리 찍', '미리 써',
+        '꾸며', 'forge', 'forged', 'planted', 'fabricat', 'another typewriter', 'another machine',
+        'different typewriter', 'different machine', 'typed elsewhere', 'prepared in advance',
+        'fake note', 'fake',
+      ],
+    },
+  ],
+  links: [
+    {
+      id: 'l1', needs: ['k1', 'k2'],
+      label: { ko: '‘ㅇ’ 타자 막대가 막혀 찍을 수 없는데 → 유서에는 ‘ㅇ’이 또렷이 찍혀 있다', en: 'The ㅇ typebar is jammed, yet the note shows crisp ㅇ letters' },
+      accept: ['막혀 있는데 ㅇ', 'jammed yet the note'],
+    },
+    {
+      id: 'l2', needs: ['k2', 'k3'],
+      label: { ko: '그러므로 유서는 다른 기계로 찍은 위조 → 타살이다', en: 'Therefore the note was forged on another machine → murder' },
+      accept: ['ㅇ 때문에 위조', 'therefore it was forged', 'so the note was forged'],
+    },
+  ],
+  facts: [
+    { id: 'f01', a: 'yes', w: 1, p: ['문이 잠', '잠겨', '잠긴', '밀실', '안에서 잠', 'locked', 'locked room'],
+      r: { ko: '문은 안에서 잠겨 있었습니다. 그래서 처음엔 자살로 보였지요.', en: 'The door was locked from inside — which is why it first looked like suicide.' } },
+    { id: 'f02', a: 'no', w: 2, p: ['직접 쓴', '자필', '작가가 쓴', '본인이 쓴', 'his own hand', 'wrote it himself', 'typed it himself', 'typed the note himself'],
+      r: { ko: '유서는 그가 친 것이 아닙니다.', en: 'He did not type that note.' } },
+    { id: 'f03', a: 'yes', w: 1, p: ['타자기로', '타이핑', '찍혀', '찍힌', 'typed', 'typewritten'],
+      r: { ko: '타자기로 찍은 유서였습니다.', en: 'It was a typewritten note.' } },
+    { id: 'f04', a: 'yes', w: 3, p: ['타자기가 고장', '고장 나', '고장났', '고장', '망가', '부서', 'broken', 'out of order', 'did not work', 'not working', 'malfunction'],
+      r: { ko: '한 글자, 정확히 ‘ㅇ’을 찍는 타자 막대가 종이 뭉치에 막혀 움직이지 않았습니다.', en: 'One letter — exactly the ㅇ — had a typebar jammed by a wad of paper and would not move.' } },
+    { id: 'f05', a: 'yes', w: 3, p: ['유서에 ㅇ', '유서에는 ㅇ', '문장에 ㅇ', 'ㅇ이 들어', 'ㅇ이 있', 'ㅇ이 찍혀', 'ㅇ이 선명', 'ㅇ이 또렷', 'ㅇ을 포함', 'contains ㅇ', 'letter ㅇ in', 'ㅇ in the note', 'ㅇ이 들어간'],
+      r: { ko: '유서에는 ‘이’, ‘안’처럼 ‘ㅇ’이 들어간 글자가 또렷하게 찍혀 있었습니다.', en: 'The note showed crisp ㅇ letters — words like 이 and 안.' } },
+    { id: 'f06', a: 'no', w: 2, p: ['ㅇ 키', 'ㅇ을 찍', 'ㅇ이 찍히', 'ㅇ 타자', 'ㅇ이 눌', 'ㅇ 자', '동그라미가 찍', 'strike the ㅇ', 'type the ㅇ', 'ㅇ key'],
+      r: { ko: '그 ‘ㅇ’ 타자 막대는 막혀 있어 종이에 닿지 못했습니다.', en: 'That ㅇ typebar was jammed and never reached the paper.' } },
+    { id: 'f07', a: 'yes', w: 1, p: ['선명', '또렷', '깨끗', '진하게', 'clear', 'sharp', 'crisp', 'legible'],
+      r: { ko: '잉크가 또렷했습니다. 막힌 타자 막대로는 나올 수 없는 선명함이었지요.', en: 'The ink was crisp — sharper than a jammed typebar could ever manage.' } },
+    { id: 'f08', a: 'yes', w: 2, p: ['다른 타자기', '다른 기계', '다른 곳', '따로 찍', '위조', 'forge', 'forged', 'another typewriter', 'another machine', 'typed elsewhere', 'different typewriter', 'different machine'],
+      r: { ko: '이 서재의 타자기가 아닌 다른 기계로 찍어 온 유서입니다.', en: 'It was typed on a different machine — not the one in this study.' } },
+    { id: 'f09', a: 'no', w: 1, p: ['리본', '잉크가 말', '잉크 리본', 'ribbon', 'ink dry', 'ink was dry'],
+      r: { ko: '리본에는 잉크가 살아 있었습니다. 문제는 ‘ㅇ’을 찍는 막대였지요.', en: 'The ribbon was still inked. The trouble was the bar that strikes ㅇ.' } },
+    { id: 'f10', a: 'yes', w: 2, p: ['종이 뭉치', '종이가 끼', '종이 조각', '뭉치', 'paper jam', 'paper wad', 'scrap of paper', 'wad of paper'],
+      r: { ko: '‘ㅇ’ 타자 막대가 종이 뭉치에 걸려 움직이지 못하고 있었습니다.', en: 'A wad of paper was wedged against the ㅇ typebar, freezing it.' } },
+    { id: 'f11', a: 'no', w: 1, p: ['창문', '들어왔', '침입', 'window', 'entered', 'broke in'],
+      r: { ko: '폭풍우 치던 밤, 창문은 안에서 잠겨 있었습니다.', en: 'Stormy as it was, the windows were latched from inside.' } },
+    { id: 'f12', a: 'yes', w: 1, p: ['들어갈 수', '출입', '안에 들', 'get in', 'enter', 'had access', 'key'],
+      r: { ko: '문은 잠겼지만 열쇠를 가진 사람이라면 들어갈 수 있었지요.', en: 'The door was locked, but anyone with a key could get in.' } },
+    { id: 'f13', a: 'no', w: 2, p: ['직접 타이핑', '본인이 타이핑', '작가가 타이핑', '그가 쳤', 'typed it', 'typed the note', 'typed it himself'],
+      r: { ko: '막힌 타자 막대로는 그 문장을 찍을 수 없었습니다.', en: 'A jammed typebar could not have produced that sentence.' } },
+    { id: 'f14', a: 'yes', w: 1, p: ['자살', '스스로 끝', '내 손으로', '암시', 'suicide', 'end it'],
+      r: { ko: '표면적으로는 자살을 암시하는 문장이지만, 그 기계가 그 문장을 찍을 수 없었습니다.', en: 'On its face it suggests suicide — but that machine could not have typed it.' } },
+    { id: 'f15', a: 'no', w: 1, p: ['모든 키', '멀쩡', '모두 정상', '다 작동', 'all keys work', 'working fine', 'every key'],
+      r: { ko: '‘ㅇ’ 하나만 찍을 수 없었습니다.', en: 'Only one key could not strike: the ㅇ.' } },
+    { id: 'f16', a: 'yes', w: 1, p: ['타살', '살해', 'murder', 'homicide', 'killed'],
+      r: { ko: '유서가 위조라는 것은, 곧 누군가 그를 죽이고 자살로 꾸몄다는 뜻입니다.', en: 'A forged note means someone killed him and staged a suicide.' } },
+    { id: 'f17', a: 'irrelevant', w: 1, p: ['날씨', '폭풍', '번개', '천둥', 'storm', 'weather', 'thunder', 'lightning'],
+      r: { ko: '폭풍우는 무대 배경일 뿐, 핵심은 타자기입니다.', en: 'The storm is only stage dressing. The typewriter is the heart of it.' } },
+  ],
+  chips: [
+    { ko: '서재 문은 잠겨 있었나요?', en: 'Was the study door locked?' },
+    { ko: '타자기는 고장 나 있었나요?', en: 'Was the typewriter broken?' },
+    { ko: '유서는 다른 타자기로 찍은 건가요?', en: 'Was the note typed on another typewriter?' },
+  ],
+  clues: [
+    { ko: '경찰이 본 건 잉크나 필체가 아니었습니다. 타자기 뚜껑 안쪽, 타자 막대였습니다.', en: 'What the detective looked at was not ink or handwriting. It was under the cover: the typebars.' },
+    { ko: '그 타자기는 ‘ㅇ’ 하나만 찍지 못하는 상태였습니다. 종이 뭉치가 막대를 막고 있었지요.', en: 'The machine could not strike just one letter — ㅇ. A wad of paper was blocking its bar.' },
+    { ko: '그런데 유서에는 ‘ㅇ’이 들어간 글자가 또렷하게 찍혀 있었습니다. 이 기계로 찍을 수 없는 유서 — 다른 기계로 위조한 것이니 타살입니다.', en: 'Yet the note shows crisp ㅇ letters. A note this machine could not type is a forgery from another machine — and that makes it murder.' },
+  ],
+  solution: {
+    ko: [
+      '경찰이 타자기 뚜껑을 열자, ‘ㅇ’을 찍는 타자 막대가 종이 뭉치에 끼어 꼼짝도 하지 않았습니다. 이 기계는 ‘ㅇ’을 종이에 찍을 수 없는 상태였습니다.',
+      '그런데 유서에는 ‘이’, ‘안’처럼 ‘ㅇ’이 들어간 글자가 여러 개, 그것도 또렷하게 찍혀 있었습니다. 이 타자기가 찍을 수 없는 유서라면, 누군가 다른 기계로 찍어 와 책상 위에 걸어 둔 것입니다. 유서가 위조라는 것은 곧 타살 — 누군가 그를 죽이고 잠긴 서재를 자살로 꾸민 것입니다.',
+    ],
+    en: [
+      'When the detective lifted the cover, the typebar for the Korean letter ㅇ was wedged tight against a wad of paper. The machine simply could not print that letter.',
+      'Yet the note carried several crisp ㅇ letters — in words like 이 and 안. A note this typewriter could not have produced must have been typed elsewhere and planted on the desk. A forged note means murder: someone killed him and staged a locked-room suicide.',
+    ],
+  },
+  sample: {
+    ko: '서재의 타자기는 ‘ㅇ’을 찍는 타자 막대가 종이 뭉치에 막혀 있었습니다. 그런데 유서에는 ‘ㅇ’이 들어간 글자가 또렷하게 찍혀 있었으니, 그 유서는 다른 기계로 찍은 위조입니다. 그래서 타살입니다.',
+    en: 'The ㅇ typebar in the study typewriter was jammed with a wad of paper, so it could not strike that letter. Yet the note contains clear ㅇ letters — therefore it was forged on another machine, and the death is murder.',
+  },
+};
