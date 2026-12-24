@@ -20,14 +20,18 @@
 4. 충분히 캐냈다면 **최종 추리**를 씁니다. 핵심 키워드가 모두 들어가고 “때문에 / 그래서 / 해서 / because / so” 같은 인과 표현으로 사건이 이어져야 정답. 뜻이 통하는 구어체·활용형·동의어로 비슷하게 써도 관대하게 정답 처리됩니다. 오답이면 `+5문`.
 5. 적은 질문으로 해결할수록 높은 등급(`S · A · B · C`)을 받습니다.
 
-## 아트 방향 — Warm Vintage Mystery · Paper Dossier & Crimson-Brass Casebook
+## 아트 방향 — Baker Street 221B · Gaslit Victorian Casebook
 
-레퍼런스(예스노 탐정)의 어둡고 비 내리는 사이버 느와르와는 완전히 다른 방향을 택했습니다.
+19세기 런던 베이커가 221B 셜록 홈즈 서재의 분위기를 기반으로 한 다크 빅토리아 탐정 일러스트 방향입니다.
 
-- **재질**: 나이 든 파치먼트(크림빛 서류철), 마닐라 폴더 탭, 타자기 잡음, 적갈색(크림슨) 잉크와 황동(brass) 장식, 짙은 에스프레소 잉크.
-- **요소**: 왁스 실(封蠟) 씰, “CONFIDENTIAL” 고무인, 폴더 카드, 봉투 아이콘, 만년필·잉크병·돋보기가 놓인 책상.
-- **타이포**: 세리프 제목(Georgia / AppleMyungjo / Nanum Myeongjo) + 모노스페이스 라벨, 인쇄물 같은 하드 섀도.
-- **삽화**: 12개 사건 + 홈 화면까지 **전부 직접 그린 오리지널 SVG**(약 500~700줄 상당). 외부 이미지·외부 폰트 요청 0개.
+- **배경**: 짙은 마호가니·에스프레소 벽면에 가스등 호박색 글로우, 그 위에 뜬 나이 든 파치먼트 사건 서류(시트).
+- **삽화**: 홈 히어로 1점 + 12개 사건 일러스트 12점을 **Higgsfield Nano Banana(Unlimited)로 생성**한 16:9 WebP.
+  - 화풍: 빅토리아 탐정 사건집 일러스트(잉크 라인 + 유화풍 명암, 마호가니·촛불 호박색·황동·안개, 텍스트/워터마크 없음).
+  - 크기: 히어로 `1200×675`, 사건 삽화 `960×540` (원본 2048px PNG에서 레터박스 제거 · 16:9 크롭 · WebP q80~82).
+  - 로딩: 홈 히어로 `fetchpriority="high"` + 조건부 preload, 사건 삽화 `decoding="async"`(보관함 `loading="lazy"`, 수사실은 eager). 모든 프레임에 고정 `aspect-ratio: 16/9` 적용 → CLS 0.
+- **요소**: 왁스 실(封蠟) 씰, “CONFIDENTIAL” 고무인, 폴더 카드, 봉투 아이콘, 황동 액자 프레임, 가스등 글로우.
+- **타이포**: 세리프 제목(Georgia / AppleMyungjo / Nanum Myeongjo) + 모노스페이스 라벨, 크림·황동 글자, 인쇄물 같은 하드 섀도.
+- **OG 이미지**: `assets/img/og.jpg`(1200×630, `og.webp` 병행) — 히어로 일러스트 위 제목 오버레이.
 - **소리**: Web Audio API로 합성한 타자기 타건, 고무인 날인, 봉투 개봉, 해결 종소리 (외부 오디오 파일 0개).
 
 ## 수록 사건 (12편, 전부 창작)
@@ -80,13 +84,18 @@ node tests/theory-leniency.test.mjs
 
 ```
 index.html
-css/style.css           # 종이 서류철 테마 전체 스타일
+css/style.css           # 다크 빅토리아 탐정 서재 테마 전체 스타일
+assets/
+  art/hero.webp         # 홈 히어로 일러스트 (1200×675)
+  art/c01..c12.webp     # 사건 삽화 12점 (960×540, WebP)
+  img/og.jpg · og.webp  # 소셜 OG 카드 (1200×630)
+  favicon.svg
 js/
   app.js                # 라우터 · 화면 · 이벤트 · 저장 연동
   judge.js              # 오프라인 판정 엔진 (순수 ESM)
   cases/c01..c12.js     # 사건 데이터 (한/영)
   cases/index.js
-  art.js                # 오리지널 SVG 삽화 12점 + 홈/아이콘
+  art.js                # 삽화 <img> 렌더링 + 실 씰/봉투/서기관 아이콘
   audio.js              # Web Audio 합성 효과음
   i18n.js               # UI 문자열 (ko/en)
   store.js              # localStorage

@@ -5,16 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>탐정기록관 — TAMJUNG ARCHIVE</title>
   <meta name="description" content="예·아니오 질문으로 사건의 전말을 캐내는 측면추리 추리 게임. 12개의 창작 사건, 한국어·영어 지원, 오프라인 판정 엔진.">
-  <meta name="theme-color" content="#6d1b1b">
+  <meta name="theme-color" content="#24140c">
   <meta property="og:title" content="탐정기록관 — TAMJUNG ARCHIVE">
   <meta property="og:description" content="여덟 개의 질문, 한 장의 진실. 예·아니오 질문으로 사건의 전말을 캐내는 추리 기록물.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tamjung.vercel.app/">
+  <meta property="og:site_name" content="탐정기록관 — TAMJUNG ARCHIVE">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://tamjung.vercel.app/assets/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="221B 베이커가의 탐정 서재 — 가스등 불빛, 마호가니 책상, 가죽 사건철과 돋보기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="탐정기록관 — TAMJUNG ARCHIVE">
+  <meta name="twitter:description" content="예·아니오 질문으로 사건의 전말을 캐내는 측면추리 추리 기록물.">
+  <meta name="twitter:image" content="https://tamjung.vercel.app/assets/img/og.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/app.js">
   <script>
     window.__tamjungErrors = [];
     window.addEventListener('error', function (e) { window.__tamjungErrors.push(String(e.message || e.error || 'error')); });
     window.addEventListener('unhandledrejection', function (e) { window.__tamjungErrors.push('unhandledrejection: ' + String(e.reason)); });
+    // home hero only: start fetching the painting before the module boots
+    if (!location.hash || location.hash === '#/' || location.hash === '#') {
+      var __heroPreload = document.createElement('link');
+      __heroPreload.rel = 'preload'; __heroPreload.as = 'image';
+      __heroPreload.href = 'assets/art/hero.webp'; __heroPreload.type = 'image/webp';
+      __heroPreload.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(__heroPreload);
+    }
   </script>
 </head>
 <body>

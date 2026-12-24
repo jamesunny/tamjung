@@ -296,7 +296,7 @@ function renderHome() {
         <p class="home-hint">${esc(t('home.hint'))}</p>
       </section>
       <section class="home-right" aria-hidden="true">
-        <div class="hero-frame">${ART.heroArt()}</div>
+        <div class="hero-frame">${ART.heroArt(state.lang)}</div>
         <div class="hero-caption">
           <span>“${esc(t('home.caption1'))}”</span>
           <span>“${esc(t('home.caption2'))}”</span>
@@ -481,7 +481,7 @@ function refreshArchive() {
       const st = caseStatus(c.id);
       return `<button class="case-card folder-tab ${st === 'solved' ? 'is-solved' : st === 'revealed' ? 'is-revealed' : st === 'open' ? 'is-open' : ''} ${sel && sel.id === c.id ? 'selected' : ''}" data-case="${c.id}" aria-pressed="${sel && sel.id === c.id}">
         <span class="folder-tab-label">CASE №${String(c.no).padStart(2, '0')}</span>
-        <span class="case-thumb">${ART.illustration(c)}</span>
+        <span class="case-thumb">${ART.illustration(c, { lang: state.lang, loading: 'lazy' })}</span>
         <span class="case-card-body">
           <span class="case-card-top"><span class="case-no">№${String(c.no).padStart(2, '0')}</span><span class="case-cat">${esc(catLabel(c.category))}</span>${statusStampHtml(c.id)}</span>
           <span class="case-title">${esc(L(c.title))}</span>
@@ -505,7 +505,7 @@ function refreshArchive() {
   const btnLabel = st === 'open' ? t('archive.continueCase') : (st === 'solved' || st === 'revealed') ? t('archive.reviewCase') : t('archive.start');
   const record = st === 'solved' && p ? t('archive.bestRecordLine', p.rating || '—', p.questions) : (st === 'revealed' ? t('archive.revealedStamp') : (st === 'open' ? `${t('archive.openStamp')} · ${t('game.questionCount')} ${p.questions}` : t('archive.noRecord')));
   pv.innerHTML = `<div class="sheet preview">
-    <div class="preview-art">${ART.illustration(sel)}</div>
+    <div class="preview-art">${ART.illustration(sel, { lang: state.lang, loading: 'lazy' })}</div>
     <div class="preview-body">
       <div class="kicker kicker-crimson">CASE №${String(sel.no).padStart(2, '0')} · ${esc(catLabel(sel.category))} · ${esc(diffLabel(sel.difficulty))}</div>
       <h2>${esc(L(sel.title))}</h2>
@@ -553,7 +553,7 @@ function roomShell(c) {
     <main class="room">
       <section class="case-panel sheet">
         <div class="art-frame">
-          <div class="art-inner">${ART.illustration(c)}</div>
+          <div class="art-inner">${ART.illustration(c, { lang: state.lang, loading: 'eager', fetchpriority: 'high' })}</div>
           <button class="zoom-btn" data-act="zoom" aria-label="${esc(t('game.zoom'))}">⤢ ${esc(t('game.zoom'))}</button>
           <span class="art-caption">CASE №${String(c.no).padStart(2, '0')} · ${esc(t('game.confidential'))}</span>
           <span class="art-cat">${esc(catLabel(c.category))} · ${esc(diffLabel(c.difficulty))}</span>
@@ -942,7 +942,7 @@ function renderResult(c, p) {
     ${topbar({ caseData: c })}
     <main class="result">
       <section class="result-banner sheet">
-        <div class="result-art">${ART.illustration(c)}</div>
+        <div class="result-art">${ART.illustration(c, { lang: state.lang, loading: 'eager' })}</div>
         <div class="result-head">
           <div class="stamp-big ${solved ? 'closed' : 'revealed'}"><span>${esc(stampEn)}</span><b>${esc(stampText)}</b></div>
           <div class="kicker kicker-crimson">CASE №${String(c.no).padStart(2, '0')} · ${esc(catLabel(c.category))} · ${esc(diffLabel(c.difficulty))}</div>
@@ -1040,7 +1040,7 @@ function fallbackCopy(text, done) {
 function openZoom(c) {
   Sfx.play('page');
   openModal(`<div class="modal-head compact"><span class="kicker kicker-crimson">CASE №${String(c.no).padStart(2, '0')} · ${esc(t('game.confidential'))}</span><button class="modal-x" data-modal-close aria-label="close">✕</button></div>
-    <div class="zoom-art">${ART.illustration(c)}</div>
+    <div class="zoom-art">${ART.illustration(c, { lang: state.lang, loading: 'eager' })}</div>
     <div class="zoom-caption"><b>${esc(L(c.title))}</b><span>${esc(catLabel(c.category))} · ${esc(diffLabel(c.difficulty))}</span></div>`, 'modal-wide');
 }
 
