@@ -90,7 +90,6 @@ js/
   i18n.js               # UI 문자열 (ko/en)
   store.js              # localStorage
 tests/judge.test.mjs    # 엔진 · 데이터 테스트
-.github/workflows/ci.yml
 ```
 
 ## 라이선스 · 저작
