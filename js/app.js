@@ -145,7 +145,10 @@ function toast(msg) {
   toastRoot.innerHTML = `<div class="toast">${esc(msg)}</div>`;
   toastRoot.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastRoot.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => {
+    toastRoot.classList.remove('show');
+    setTimeout(() => { if (!toastRoot.classList.contains('show')) toastRoot.innerHTML = ''; }, 320);
+  }, 2800);
 }
 
 document.addEventListener('keydown', (ev) => {
