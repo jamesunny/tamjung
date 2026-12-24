@@ -895,6 +895,7 @@ export function scribeSvg() {
     <path d="M14 68 q22 -18 44 0 Z" fill="${PAL.crimson}"/>
     <path d="M50 22 q10 -14 18 -18 q-2 12 -8 16 q-4 3 -10 2 Z" fill="${PAL.brassL}" stroke="${PAL.ink}" stroke-width="1.6"/>
   </svg>`;
+}
 
 export function stampBadge(text, sub = '', cls = '') {
   return `<span class="stamp ${cls}"><span class="stamp-main">${text}</span>${sub ? `<span class="stamp-sub">${sub}</span>` : ''}</span>`;
